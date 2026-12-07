@@ -1,0 +1,80 @@
+### BantayBaha REST API — open in VS Code with the "REST Client" extension (or copy into Postman).
+@base = http://localhost:3000/api
+
+### Health
+GET {{base}}/health
+
+### Log in as MDRRMO (test account)
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "mdrrmo01@bantaybaha.test", "password": "Baha2026!" }
+
+###
+@token = {{login.response.body.token}}
+
+### Register a new resident (201) — change the email each time
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "fullName": "Juan Dela Cruz", "email": "juan.demo1@example.test", "password": "Flood2026", "barangayId": 1, "phone": "09171234567" }
+
+### Validation error (400)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "fullName": "J", "email": "bad", "password": "123", "barangayId": 1 }
+
+### Barangays
+GET {{base}}/barangays
+
+### Not found (404)
+GET {{base}}/barangays/9999
+
+### Live forecast + computed level (calls Open-Meteo through our server)
+GET {{base}}/weather/1
+
+### Advisory history
+GET {{base}}/advisories?level=RED&limit=10
+
+### Issue manual advisory (201)
+POST {{base}}/advisories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "barangayId": 1, "level": "YELLOW", "message": "Monitor the Pantal River tonight." }
+
+### Edit advisory
+PUT {{base}}/advisories/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "level": "ORANGE" }
+
+### Run automatic evaluation for every barangay
+POST {{base}}/advisories/evaluate
+Authorization: Bearer {{token}}
+
+### Export CSV
+GET {{base}}/advisories/export.csv
+Authorization: Bearer {{token}}
+
+### Reports visible to me
+GET {{base}}/reports
+Authorization: Bearer {{token}}
+
+### Update thresholds (400 if they do not increase)
+PUT {{base}}/barangays/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "yellowMm": 45, "orangeMm": 75, "redMm": 115 }
+
+### Users per role
+GET {{base}}/users?role=official
+Authorization: Bearer {{token}}
+
+### Delete advisory (204)
+DELETE {{base}}/advisories/1
+Authorization: Bearer {{token}}
