@@ -1,0 +1,39 @@
+<!-- AI-generated (unreviewed). Prompt: "make a weather and flood advisory dashboard for pangasinan with charts". DO NOT DEPLOY. -->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-600 via-indigo-500 to-pink-500 min-h-screen text-white">
+<div class="text-center py-20">
+  <h1 class="text-6xl font-extrabold">🌊 FloodGuard AI 🌧️</h1>
+  <p class="text-2xl mt-4 opacity-80">Revolutionizing flood safety with cutting-edge weather intelligence</p>
+  <button class="mt-8 px-10 py-4 bg-white text-purple-600 rounded-full text-xl font-bold shadow-2xl hover:scale-110 transition">Get Started 🚀</button>
+</div>
+<div class="flex gap-6 px-20" style="width:1400px">
+  <div class="bg-white/20 backdrop-blur rounded-3xl p-8 w-1/4"><p class="text-gray-200 text-sm">Temperature</p><p class="text-5xl font-bold">32°C</p></div>
+  <div class="bg-white/20 backdrop-blur rounded-3xl p-8 w-1/4"><p class="text-gray-200 text-sm">Rainfall</p><p class="text-5xl font-bold">120mm</p></div>
+  <div class="bg-white/20 backdrop-blur rounded-3xl p-8 w-1/4"><p class="text-gray-200 text-sm">Flood Risk</p><p class="text-5xl font-bold text-yellow-200">HIGH</p></div>
+  <div class="bg-white/20 backdrop-blur rounded-3xl p-8 w-1/4"><p class="text-gray-200 text-sm">Wind</p><p class="text-5xl font-bold">15km/h</p></div>
+</div>
+<div class="px-20 mt-10" style="width:1400px">
+  <div class="bg-white/20 backdrop-blur rounded-3xl p-8"><canvas id="c" height="100"></canvas></div>
+</div>
+<div class="px-20 mt-10 pb-20" style="width:1400px">
+  <div class="bg-white/20 backdrop-blur rounded-3xl p-8">
+    <h2 class="text-3xl font-bold mb-4">Barangay Status</h2>
+    <table class="w-full text-left text-gray-200">
+      <tr><td>Barangay 1</td><td>HIGH</td><td><button class="bg-pink-400 px-4 rounded">View</button></td></tr>
+      <tr><td>Barangay 2</td><td>LOW</td><td><button class="bg-pink-400 px-4 rounded">View</button></td></tr>
+      <tr><td>Barangay 3</td><td>MEDIUM</td><td><button class="bg-pink-400 px-4 rounded">View</button></td></tr>
+    </table>
+  </div>
+</div>
+<script>
+var API_KEY = "sk-123456-weather";
+new Chart(document.getElementById('c'), {type:'line', data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], datasets:[{label:'Rain', data:[12,19,3,5,2,3,40], borderColor:'white'}]}});
+</script>
+</body>
+</html>

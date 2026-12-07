@@ -1,0 +1,460 @@
+▶ levelFromRainfall
+  ✔ positive: 80 mm in 24 h is ORANGE for these thresholds (0.9984ms)
+  ✖ negative: rejects negative rainfall (0.9102ms)
+  ✖ boundary: exactly the yellow threshold is YELLOW, just below is NORMAL (0.713ms)
+✖ levelFromRainfall (4.0414ms)
+▶ levelFromHourly (PAGASA intensity bands)
+  ✔ positive: 20 mm/h is ORANGE (0.2457ms)
+  ✖ negative: rejects text input (0.248ms)
+  ✖ boundary: 7.5 mm/h is YELLOW and 30 mm/h is RED (0.3698ms)
+✖ levelFromHourly (PAGASA intensity bands) (1.2837ms)
+▶ levelFromDischarge
+  ✖ positive: 1.5x the safe level is ORANGE (1.2154ms)
+  ✔ negative: missing river data does not raise the level (0.2916ms)
+  ✖ boundary: exactly the safe level is YELLOW (0.386ms)
+✖ levelFromDischarge (2.4033ms)
+▶ validateThresholds
+  ✔ positive: increasing thresholds are valid (1.3791ms)
+  ✖ negative: orange lower than yellow is rejected (0.3016ms)
+  ✖ boundary: equal yellow and orange is rejected (0.2931ms)
+✖ validateThresholds (2.2957ms)
+▶ computeAdvisoryLevel
+  ✖ positive: the highest of the three signals wins (0.5174ms)
+  ✖ positive: high river discharge alone raises the level (0.293ms)
+  ✖ negative: invalid thresholds throw (0.2494ms)
+  ✖ boundary: zero rain and no river data is NORMAL (0.8186ms)
+✖ computeAdvisoryLevel (2.1253ms)
+▶ summarizeHourly
+  ✖ positive: sums the window from the given hour and finds the peak (0.6821ms)
+  ✖ negative: malformed arrays throw (0.3016ms)
+  ✖ boundary: window longer than the data uses what is available (0.2417ms)
+✖ summarizeHourly (1.5339ms)
+▶ buildAdvisoryMessage / countByLevel / maxLevel
+  ✖ positive: message names the barangay and level (0.467ms)
+  ✖ negative: unknown level throws (0.2364ms)
+  ✖ boundary: empty list counts zero for every level (2.1174ms)
+  ✖ positive: counts and picks the highest level (0.6571ms)
+✖ buildAdvisoryMessage / countByLevel / maxLevel (3.704ms)
+ℹ tests 23
+ℹ suites 7
+ℹ pass 4
+ℹ fail 19
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 269.026
+
+✖ failing tests:
+
+test at test\advisoryRules.test.js:18:3
+✖ negative: rejects negative rainfall (0.9102ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:19:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /non-negative/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:21:3
+✖ boundary: exactly the yellow threshold is YELLOW, just below is NORMAL (0.713ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'NORMAL' !== 'YELLOW'
+  
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:22:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'NORMAL',
+    expected: 'YELLOW',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:30:3
+✖ negative: rejects text input (0.248ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (TypeError).
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:30:53)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:31:3
+✖ boundary: 7.5 mm/h is YELLOW and 30 mm/h is RED (0.3698ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'NORMAL' !== 'YELLOW'
+  
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:32:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'NORMAL',
+    expected: 'YELLOW',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:39:3
+✖ positive: 1.5x the safe level is ORANGE (1.2154ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'RED' !== 'ORANGE'
+  
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:39:64)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at node:internal/test_runner/test:1440:71
+      at node:internal/per_context/primordials:483:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:451:29)
+      at node:internal/per_context/primordials:483:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'RED',
+    expected: 'ORANGE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:41:3
+✖ boundary: exactly the safe level is YELLOW (0.386ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'NORMAL' !== 'YELLOW'
+  
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:42:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'NORMAL',
+    expected: 'YELLOW',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:49:3
+✖ negative: orange lower than yellow is rejected (0.3016ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:50:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /increase/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:52:3
+✖ boundary: equal yellow and orange is rejected (0.2931ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:53:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /increase/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:58:3
+✖ positive: the highest of the three signals wins (0.5174ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'YELLOW' !== 'ORANGE'
+  
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:60:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at node:internal/test_runner/test:1440:71
+      at node:internal/per_context/primordials:483:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:451:29)
+      at node:internal/per_context/primordials:483:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'YELLOW',
+    expected: 'ORANGE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:65:3
+✖ positive: high river discharge alone raises the level (0.293ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'NORMAL' !== 'YELLOW'
+  
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:66:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'NORMAL',
+    expected: 'YELLOW',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:68:3
+✖ negative: invalid thresholds throw (0.2494ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (RangeError).
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:69:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:71:3
+✖ boundary: zero rain and no river data is NORMAL (0.8186ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /below all thresholds/. Input:
+  
+  'Rainfall is 0mm'
+  
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:74:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Rainfall is 0mm',
+    expected: /below all thresholds/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:84:3
+✖ positive: sums the window from the given hour and finds the peak (0.6821ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  NaN !== 7.5
+  
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:86:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at node:internal/test_runner/test:1440:71
+      at node:internal/per_context/primordials:483:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:451:29)
+      at node:internal/per_context/primordials:483:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: NaN,
+    expected: 7.5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:91:3
+✖ negative: malformed arrays throw (0.3016ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:92:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /malformed/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:94:3
+✖ boundary: window longer than the data uses what is available (0.2417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  NaN !== 9
+  
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:95:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: NaN,
+    expected: 9,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:100:3
+✖ positive: message names the barangay and level (0.467ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^RED ADVISORY for Pantal, Dagupan City: .*Evacuate/. Input:
+  
+  'Advisory for Pantal, Dagupan City: RED'
+  
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:101:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at node:internal/test_runner/test:1440:71
+      at node:internal/per_context/primordials:483:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:451:29)
+      at node:internal/per_context/primordials:483:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Advisory for Pantal, Dagupan City: RED',
+    expected: /^RED ADVISORY for Pantal, Dagupan City: .*Evacuate/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:103:3
+✖ negative: unknown level throws (0.2364ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:103:55)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Unknown/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:104:3
+✖ boundary: empty list counts zero for every level (2.1174ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + {}
+  - {
+  -   NORMAL: 0,
+  -   ORANGE: 0,
+  -   RED: 0,
+  -   YELLOW: 0
+  - }
+  
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:105:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {},
+    expected: { NORMAL: 0, YELLOW: 0, ORANGE: 0, RED: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\advisoryRules.test.js:107:3
+✖ positive: counts and picks the highest level (0.6571ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      NORMAL: 1,
+  -   ORANGE: 0,
+      RED: 2,
+  -   YELLOW: 0
+    }
+  
+      at TestContext.<anonymous> (file:///D:/elec3-case%20study/test/advisoryRules.test.js:108:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { RED: 2, NORMAL: 1 },
+    expected: { NORMAL: 1, YELLOW: 0, ORANGE: 0, RED: 2 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
