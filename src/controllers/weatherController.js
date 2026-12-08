@@ -7,6 +7,9 @@ import { notFound } from '../utils/httpError.js';
 export async function forBarangay(req, res) {
   const barangay = await findBarangay(requireId(req.params.barangayId, 'Barangay id'));
   if (!barangay) throw notFound('Barangay');
+  // Headers must be set before the response is sent, never in finally (that runs after res.json).
+  res.set('Cache-Control', 'no-store');
+  const started = Date.now();
   try {
     res.json(await assessBarangay(barangay));
   } catch (err) {
@@ -14,6 +17,7 @@ export async function forBarangay(req, res) {
     err.message = `Weather data for ${barangay.name} is unavailable right now. ${err.message}`;
     throw err;
   } finally {
-    res.set('Cache-Control', 'no-store');
+    // Runs on success and on failure; only logs, so it is safe after the response is sent.
+    console.log(`[weather] ${barangay.name} assessed in ${Date.now() - started} ms`);
   }
 }

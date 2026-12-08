@@ -32,7 +32,9 @@ describe('login tokens (HMAC-SHA256)', () => {
     const [body, sig] = createToken(user).split('.');
     const forged = Buffer.from(JSON.stringify({ sub: 1, role: 'mdrrmo', exp: Date.now() + 1e9 })).toString('base64url');
     assert.equal(verifyToken(`${forged}.${sig}`), null);
-    assert.equal(verifyToken(`${body}.x${sig.slice(1)}`), null);
+    // Change the first signature character to a different one (it may already be 'x').
+    const changed = sig[0] === 'x' ? 'y' : 'x';
+    assert.equal(verifyToken(`${body}.${changed}${sig.slice(1)}`), null);
   });
   test('boundary: an expired token is rejected', () => {
     const token = createToken(user, Date.now() - 13 * 3600_000);
