@@ -2,7 +2,7 @@
 
 Flood advisories for low-lying Pangasinan barangays, computed from free Open-Meteo rainfall and river forecasts and each barangay's own thresholds.
 
-**Live URL:** `https://<service-name>.onrender.com` ← replace after deploying (section 13)
+**Live URL:** https://bantay-baha-v0mh.onrender.com (free plan: the first visit after a quiet period takes about a minute to wake up)
 **Case study:** ELEC3 CS-27 · Pangasinan State University · BSIT IV · 1st Semester, SY 2026-2027
 **Architecture page:** [`/architecture`](docs/architecture.html) · **AI slop comparison:** `/compare`
 
@@ -291,6 +291,8 @@ Platform: **Render** (free web service).
    (Or **New → Web Service**: Build `npm install`, Start `npm start`, then add every variable from `.env.example` under Environment.)
 3. Wait for "Live", open the URL, log in with a test account, run **Advisory history → Run automatic evaluation** to check the external API on the live site.
 4. Put the URL at the top of this README, in the repository's About box and in the sign-up sheet.
+
+Deployed at **https://bantay-baha-v0mh.onrender.com** (Render Blueprint `bantay-baha`, branch `main`). After changing `main`, open the service on Render and press **Manual Deploy → Deploy latest commit**.
 
 Free-tier limits we planned for:
 
