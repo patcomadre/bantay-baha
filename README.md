@@ -335,12 +335,12 @@ The unreviewed AI output is kept in [`ai-slop/`](ai-slop/) (never deployed). The
 | Claude Code (Anthropic) | Generating the first version of the code, tests, architecture page and this README from our case brief and the ELEC3 requirements; we then reviewed, ran and tested it |
 | Single-prompt AI output | The intentionally unreviewed "AI slop" version in `ai-slop/` |
 
-Every member reviewed the code and can explain it without AI help (see the practice questions in the ELEC3 guide, section 14). *(Edit this table to list exactly the tools your group used.)*
+Every member reviewed the code and can explain it without AI help (see the practice questions in the ELEC3 guide, section 14).
 
 ## 16. Contributors
 
 | Name | GitHub username | Role |
 |---|---|---|
-| _Member 1_ | `@username` | Backend: API, database, seed, auth |
+| John Patrick Comadre | [`@patcomadre`](https://github.com/patcomadre) | Backend: API, database, seed, auth |
 | _Member 2_ | `@username` | External API + advisory rules + tests |
 | _Member 3_ | `@username` | Frontend: dashboard, charts, map, architecture/compare pages, deployment |
