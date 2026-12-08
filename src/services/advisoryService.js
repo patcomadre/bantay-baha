@@ -35,7 +35,7 @@ export async function assessBarangay(barangay) {
     },
     hourly: summary.hours,
     daily: forecast.data.daily,
-    river: river.data?.data ?? null,
+    river: river.data ?? null,
     source: {
       fetchedAt: new Date(forecast.fetchedAt).toISOString(),
       cached: forecast.cached,

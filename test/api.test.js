@@ -140,6 +140,8 @@ describe('weather (Open-Meteo mocked)', () => {
     mockOpenMeteo({ rainPerHour: 0, discharge: 10 });
     const res = await request('GET', '/api/weather/2');
     assert.equal(res.body.level, 'NORMAL');
+    assert.equal(res.body.riverDischarge, 10);
+    assert.deepEqual(res.body.river.river_discharge, [10, 10], 'the 7-day river series reaches the dashboard chart');
   });
   test('Open-Meteo down returns 503 with a friendly message, server keeps running', async () => {
     mockOpenMeteo({ failForecast: true });
