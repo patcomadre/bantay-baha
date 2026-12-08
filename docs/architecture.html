@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BantayBaha · System Architecture</title>
+<meta name="description" content="System architecture of BantayBaha, the Weather and Flood Advisory Dashboard for low-lying Pangasinan barangays.">
+<style>
+  :root {
+    --bg: #f5f7f9; --surface: #ffffff; --surface-2: #eef1f4; --border: #d6dce3; --text: #17202a; --muted: #5b6774;
+    --live: #1f7a4d; --live-bg: #e2f4ea; --inactive: #6b7280; --inactive-bg: #eceef1;
+    --sim: #8a5a00; --sim-bg: #fff1cc; --plan: #4b48b5; --plan-bg: #e7e6fb;
+    --users: #0b5cad; --host: #6d3fb0; --front: #0f7d86; --back: #1f7a4d; --data: #a34700; --ext: #a3141b;
+    --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f141a; --surface: #161d25; --surface-2: #1d2630; --border: #2b3643; --text: #e6ebf0; --muted: #9aa7b4;
+      --live: #74d9a5; --live-bg: #123323; --inactive: #a3adb8; --inactive-bg: #232b35;
+      --sim: #ffd067; --sim-bg: #3a2d07; --plan: #b3b1ff; --plan-bg: #24234a;
+      --users: #6fb0f5; --host: #b88cf0; --front: #5fd0d8; --back: #74d9a5; --data: #ffad66; --ext: #ff8f8f;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 var(--font); }
+  main { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+  h1 { font-size: 1.7rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.2rem; margin: 2rem 0 .75rem; }
+  h3 { font-size: 1rem; margin: 0 0 .4rem; }
+  p { margin: 0 0 .6rem; }
+  a { color: var(--users); }
+  code { font-family: var(--mono); font-size: .86em; background: var(--surface-2); padding: .05rem .3rem; border-radius: 4px; }
+  .muted { color: var(--muted); }
+  .back { font-size: .9rem; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+  .badge { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: .74rem; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
+  .live { color: var(--live); background: var(--live-bg); }
+  .inactive { color: var(--inactive); background: var(--inactive-bg); }
+  .sim { color: var(--sim); background: var(--sim-bg); }
+  .plan { color: var(--plan); background: var(--plan-bg); }
+
+  .layer { background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--c); border-radius: 10px; padding: .9rem 1rem; }
+  .layer > header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin-bottom: .6rem; }
+  .layer > header h3 { color: var(--c); font-size: 1.02rem; margin: 0; }
+  .layer > header span { font-size: .82rem; color: var(--muted); }
+  .boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .6rem; }
+  .box { border: 1px solid var(--border); border-radius: 8px; padding: .55rem .7rem; background: var(--surface-2); min-width: 0; }
+  .box strong { display: block; font-size: .92rem; }
+  .box small { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; }
+  .box .badge { margin-top: .35rem; }
+  .connector { display: flex; align-items: center; justify-content: center; gap: .5rem; color: var(--muted); font-size: .82rem; padding: .35rem 0; }
+  .connector::before { content: "↓"; font-size: 1.1rem; color: var(--text); }
+  .connector code { background: transparent; }
+
+  .pipeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; counter-reset: step; }
+  .pipeline .box { position: relative; padding-top: 1.6rem; }
+  .pipeline .box::before { counter-increment: step; content: counter(step); position: absolute; top: .45rem; left: .7rem; font: 700 .78rem var(--mono); color: var(--muted); }
+  .flows { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+  ol { margin: 0; padding-left: 1.2rem; }
+  ol li { margin-bottom: .35rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+  .swatch { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; background: var(--c); vertical-align: -1px; margin-right: .35rem; }
+  @media (max-width: 760px) {
+    .pipeline, .flows { grid-template-columns: 1fr; }
+    h1 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="back"><a href="/">← Back to BantayBaha</a></p>
+  <h1>BantayBaha · System Architecture</h1>
+  <p class="muted">Weather and Flood Advisory Dashboard · ELEC3 Case Study CS-27 · Pangasinan State University · SY 2026-2027</p>
+  <p>BantayBaha gives residents, barangay officials and the MDRRMO of low-lying Pangasinan towns one place for flood warnings. An Express server calls the free Open-Meteo Forecast and Flood APIs, caches the answers in SQLite, compares the next 24 hours of rain, the heaviest hour and the river discharge with each barangay's own thresholds, and records an advisory level (Normal, Yellow, Orange, Red). Residents add ground reports; officials and MDRRMO verify them, issue manual advisories and export the history.</p>
+  <ul class="legend" aria-label="Status legend">
+    <li><span class="badge live">LIVE</span> built and running</li>
+    <li><span class="badge inactive">INACTIVE</span> set up but switched off</li>
+    <li><span class="badge sim">SIMULATED</span> stand-in, not the real thing</li>
+    <li><span class="badge plan">PLANNED</span> not built yet</li>
+  </ul>
+
+  <h2>Layered architecture</h2>
+
+  <section class="layer" style="--c: var(--users)">
+    <header><h3>1 · Users</h3><span>Role-based access (token carries the role)</span></header>
+    <div class="boxes">
+      <div class="box"><strong>Resident</strong><small>Views board and forecast, sends and edits own flood reports. Self sign-up.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Barangay official</strong><small>Issues/edits advisories for own barangay, verifies reports, exports CSV.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>MDRRMO staff</strong><small>Runs automatic evaluation, manages thresholds, advisories and users.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Guest</strong><small>Public advisory board, map and history without logging in.</small><span class="badge live">LIVE</span></div>
+    </div>
+  </section>
+  <div class="connector">HTTPS · browser</div>
+
+  <section class="layer" style="--c: var(--host)">
+    <header><h3>2 · Hosting and delivery</h3><span>Free tier</span></header>
+    <div class="boxes">
+      <div class="box"><strong>Render web service</strong><small><code>npm start</code> (prestart runs npm install). Sleeps after 15 min idle.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>CDNs</strong><small>jsDelivr (Chart.js 4.4.1), unpkg (Leaflet 1.9.4), Google Fonts, OpenStreetMap tiles.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Auto-seed on boot</strong><small>Free plan has no permanent disk, so an empty SQLite file is re-seeded at start.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Persistent disk / hosted DB</strong><small>Would keep data across redeploys.</small><span class="badge plan">PLANNED</span></div>
+    </div>
+  </section>
+  <div class="connector">HTML · CSS · ES module scripts</div>
+
+  <section class="layer" style="--c: var(--front)">
+    <header><h3>3 · Frontend</h3><span>Vanilla JS modules in <code>public/</code>, no build step</span></header>
+    <div class="boxes">
+      <div class="box"><strong>Advisory board</strong><small><code>index.html</code>: level totals, Leaflet map, barangay list, latest advisories.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Log in / sign up</strong><small><code>login.html</code>: client-side checks + server validation.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Dashboard</strong><small><code>dashboard.html</code>: forecast + Chart.js charts, history, reports, thresholds, users.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Compare / Architecture</strong><small><code>/compare</code>, <code>/architecture</code> (this page).</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>SMS / push alerts</strong><small>Send Red advisories to residents' phones.</small><span class="badge plan">PLANNED</span></div>
+    </div>
+  </section>
+  <div class="connector"><code>fetch('/api/…')</code> · JSON · <code>Authorization: Bearer &lt;token&gt;</code></div>
+
+  <section class="layer" style="--c: var(--back)">
+    <header><h3>4 · Backend (Node.js 22, Express 5, ES Modules)</h3><span><code>src/</code></span></header>
+    <div class="boxes">
+      <div class="box"><strong>Middleware chain</strong><small><code>helmet</code> → <code>cors</code> → <code>express.json()</code> → <code>requestLogger</code> → <code>authenticate</code> → routes → <code>errorHandler</code></small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Routes</strong><small><code>/api/auth</code>, <code>/barangays</code>, <code>/weather</code>, <code>/advisories</code>, <code>/reports</code>, <code>/users</code>, <code>/health</code></small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Controllers</strong><small>Validate input (<code>utils/validators.js</code>), check role/ownership, return status codes.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>advisoryRules.js</strong><small>Pure rules: 24-h rain vs thresholds, PAGASA hourly bands, river discharge → level + reasons.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>weatherService.js</strong><small>Open-Meteo calls with 5 s timeout, response.ok checks, SQLite cache, stale fallback.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>advisoryService.js</strong><small>Assess one barangay; evaluate all with <code>Promise.allSettled</code>; emit events.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>authService.js</strong><small><code>crypto.scrypt</code> password hashes, HMAC-signed tokens (12 h), reference codes.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Scheduler + events</strong><small><code>setInterval</code> auto-evaluation (AUTO_EVALUATE_MINUTES); EventEmitter writes <code>logs/advisories.log</code>.</small><span class="badge live">LIVE</span></div>
+    </div>
+  </section>
+  <div class="connector">SQL via <code>node:sqlite</code> prepared statements</div>
+
+  <section class="layer" style="--c: var(--data)">
+    <header><h3>5 · Data (SQLite file <code>data/bantaybaha.db</code>)</h3><span>Seeded by <code>npm run seed</code></span></header>
+    <div class="boxes">
+      <div class="box"><strong>barangays</strong><small>24 rows · coordinates, elevation, yellow/orange/red mm, river safe level.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>users</strong><small>65 rows · 25 residents, 20 officials, 20 MDRRMO · scrypt hashes.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>advisories</strong><small>48+ rows · level, rain, discharge, message, source auto/manual, reference code.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>flood_reports</strong><small>30+ rows · water level, description, pending/verified/dismissed.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>api_cache</strong><small>Open-Meteo JSON per coordinate with fetch time (TTL 30 min).</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Log files</strong><small><code>logs/access.log</code>, <code>advisories.log</code>, <code>error.log</code> via <code>fs.appendFile</code>.</small><span class="badge live">LIVE</span></div>
+    </div>
+  </section>
+  <div class="connector">HTTPS · JSON · server-side only (no key needed)</div>
+
+  <section class="layer" style="--c: var(--ext)">
+    <header><h3>6 · External APIs and payment</h3><span>Called only from the server</span></header>
+    <div class="boxes">
+      <div class="box"><strong>Open-Meteo Forecast API</strong><small><code>api.open-meteo.com/v1/forecast</code> · hourly precipitation and probability, 3-day totals.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Open-Meteo Flood API</strong><small><code>flood-api.open-meteo.com/v1/flood</code> · 7-day river discharge (GloFAS).</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>OpenStreetMap tiles</strong><small>Loaded by Leaflet in the browser for the map.</small><span class="badge live">LIVE</span></div>
+      <div class="box"><strong>Mocked Open-Meteo</strong><small><code>mock.method(globalThis, 'fetch')</code> in tests, so tests never need the internet.</small><span class="badge sim">SIMULATED</span></div>
+      <div class="box"><strong>PSGC barangay list</strong><small>Barangays are seeded by hand now; PSGC import would add all of Pangasinan.</small><span class="badge plan">PLANNED</span></div>
+      <div class="box"><strong>Payments</strong><small>Not needed: the system collects no money.</small><span class="badge inactive">N/A</span></div>
+    </div>
+  </section>
+
+  <h2>Build and deployment pipeline</h2>
+  <div class="pipeline">
+    <div class="box"><strong>Local development</strong><small><code>npm run dev</code> (node --watch) on localhost:3000 · <code>npm test</code> (95 tests)</small><span class="badge live">LIVE</span></div>
+    <div class="box"><strong>GitHub</strong><small>Feature branches → pull requests reviewed by a teammate → <code>main</code>. <code>.env</code> and <code>node_modules</code> ignored.</small><span class="badge live">LIVE</span></div>
+    <div class="box"><strong>Render build</strong><small><code>render.yaml</code>: start command <code>npm start</code>, env vars from <code>.env.example</code>, auto-deploy on push.</small><span class="badge live">LIVE</span></div>
+    <div class="box"><strong>Live URL</strong><small>https://&lt;service-name&gt;.onrender.com (put your real URL here after deploying) · open a few minutes before presenting (cold start ~1 min).</small><span class="badge live">LIVE</span></div>
+  </div>
+  <p class="muted" style="margin-top:.5rem">Automated CI (GitHub Actions running <code>npm test</code> on every pull request) <span class="badge plan">PLANNED</span></p>
+
+  <h2>Key runtime flows</h2>
+  <div class="flows">
+    <div class="card">
+      <h3>A · Automatic advisory evaluation</h3>
+      <ol>
+        <li>MDRRMO clicks <em>Run automatic evaluation</em> (or the server timer fires every AUTO_EVALUATE_MINUTES).</li>
+        <li><code>POST /api/advisories/evaluate</code> → <code>authenticate</code> reads the token → <code>requireRole('mdrrmo')</code>.</li>
+        <li><code>evaluateAllBarangays()</code> loads 24 barangays and runs <code>evaluateAndRecord()</code> for each with <code>Promise.allSettled</code>.</li>
+        <li><code>getForecast()</code> and <code>getRiverDischarge()</code> check <code>api_cache</code>; if older than 30 min they call Open-Meteo with a 5 s timeout.</li>
+        <li><code>summarizeHourly()</code> takes the next 24 hours; <code>computeAdvisoryLevel()</code> picks the highest of rain, hourly and river levels.</li>
+        <li>If the level changed, a row is inserted in <code>advisories</code> with a reference code, and <code>advisory:issued</code> is emitted (logged to file).</li>
+        <li>JSON summary <code>{ evaluated, issued, failed }</code> returns; the board and map show the new colors.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>B · Resident sends a flood report</h3>
+      <ol>
+        <li>Resident signs up (<code>POST /api/auth/register</code>, password hashed with scrypt) and gets a token.</li>
+        <li>Fills in water level and description; the browser checks the fields first.</li>
+        <li><code>POST /api/reports</code> → <code>requireAuth</code> → controller validates again (400 on bad data).</li>
+        <li>Row saved in <code>flood_reports</code> with status <em>pending</em> → <code>201 Created</code>.</li>
+        <li>The barangay official sees it in their list and sends <code>PUT /api/reports/:id { status: "verified" }</code>.</li>
+        <li>Officials of other barangays get 404; residents can no longer edit a verified report (409).</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>C · Open-Meteo is down</h3>
+      <ol>
+        <li><code>fetch</code> times out (<code>AbortSignal.timeout(5000)</code>) or returns 429/5xx.</li>
+        <li><code>fetchJson()</code> throws a <code>WeatherApiError</code> (status 503) with a friendly message.</li>
+        <li><code>cached()</code> serves the last saved copy marked <em>stale</em>, if there is one.</li>
+        <li>Otherwise the error handler returns <code>503 { "error": "Weather data for … is unavailable right now…" }</code>; the page shows the message and the server keeps running.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Color legend</h3>
+      <table>
+        <tr><td><span class="swatch" style="--c: var(--users)"></span>Users</td><td><span class="swatch" style="--c: var(--host)"></span>Hosting</td></tr>
+        <tr><td><span class="swatch" style="--c: var(--front)"></span>Frontend</td><td><span class="swatch" style="--c: var(--back)"></span>Backend</td></tr>
+        <tr><td><span class="swatch" style="--c: var(--data)"></span>Data</td><td><span class="swatch" style="--c: var(--ext)"></span>External APIs</td></tr>
+      </table>
+      <h3 style="margin-top:1rem">Not built yet</h3>
+      <p class="muted">SMS/push alerts, PSGC import of every Pangasinan barangay, persistent hosted database, GitHub Actions CI, and evacuation-center capacity. Advisory levels are decision support for MDRRMO, not an official PAGASA warning.</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

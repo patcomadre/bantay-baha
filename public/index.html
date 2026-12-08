@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <title>BantayBaha · Flood advisories</title>
+  <meta name="description" content="Weather and flood advisories for low-lying barangays in Pangasinan, from Open-Meteo forecasts and barangay rainfall thresholds.">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt=""> BantayBaha <small>Pangasinan</small></a>
+    <nav aria-label="Main">
+      <a href="/#advisories">Advisories</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/compare">Compare</a>
+      <a href="/dashboard" id="nav-dashboard" hidden>Dashboard</a>
+      <a href="/login" id="nav-login" class="btn primary small">Log in</a>
+    </nav>
+  </header>
+  <main class="container stack">
+    <section aria-labelledby="status-title">
+      <div class="card-head">
+        <div>
+          <h1 id="status-title">Flood advisory status</h1>
+          <p class="muted" id="as-of">Loading the latest advisories…</p>
+        </div>
+      </div>
+      <div class="grid grid-4" id="level-tiles" aria-live="polite">
+        <div class="level-tile skeleton" style="height:76px"></div><div class="level-tile skeleton" style="height:76px"></div>
+        <div class="level-tile skeleton" style="height:76px"></div><div class="level-tile skeleton" style="height:76px"></div>
+      </div>
+    </section>
+
+    <section class="grid grid-2">
+      <div class="card">
+        <div class="card-head"><h2>Map of monitored barangays</h2><span class="muted" style="font-size:.85rem">Color = latest advisory</span></div>
+        <div id="map" role="region" aria-label="Map of barangays colored by advisory level"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Barangays</h2>
+          <label class="sr-only" for="search">Search barangay</label>
+          <input id="search" type="search" placeholder="Search barangay or town" style="max-width:220px">
+        </div>
+        <ul class="list" id="barangay-list"><li>Loading…</li></ul>
+      </div>
+    </section>
+
+    <section class="card" id="advisories" aria-labelledby="feed-title">
+      <div class="card-head">
+        <h2 id="feed-title">Latest advisories</h2>
+        <label class="sr-only" for="feed-level">Filter by level</label>
+        <select id="feed-level" style="max-width:180px">
+          <option value="">All levels</option><option>RED</option><option>ORANGE</option><option>YELLOW</option><option>NORMAL</option>
+        </select>
+      </div>
+      <ul class="feed" id="feed"></ul>
+    </section>
+
+    <section class="card">
+      <h2>What the levels mean</h2>
+      <div class="grid grid-4">
+        <div class="level-tile lv-NORMAL"><strong>Normal</strong><p>No flood threat. Stay updated.</p></div>
+        <div class="level-tile lv-YELLOW"><strong>Yellow</strong><p>Flooding possible in low-lying areas. Monitor.</p></div>
+        <div class="level-tile lv-ORANGE"><strong>Orange</strong><p>Flooding threatening. Prepare to evacuate.</p></div>
+        <div class="level-tile lv-RED"><strong>Red</strong><p>Serious flooding expected. Evacuate.</p></div>
+      </div>
+      <p class="muted" style="margin-top:.75rem">Levels are computed from the Open-Meteo forecast (next 24 hours of rain and the heaviest hour) and Open-Meteo Flood API river discharge, compared with each barangay's own thresholds set by MDRRMO.</p>
+    </section>
+  </main>
+  <footer class="site">BantayBaha · ELEC3 case study (CS-27) · Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

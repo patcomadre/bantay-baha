@@ -1,0 +1,22 @@
+# Render Blueprint: New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: bantay-baha
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.19.0
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: data/bantaybaha.db
+      - key: CACHE_TTL_MINUTES
+        value: "30"
+      - key: AUTO_EVALUATE_MINUTES
+        value: "60"

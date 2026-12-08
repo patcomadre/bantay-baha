@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>BantayBaha · Dashboard</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt=""> BantayBaha <small>Dashboard</small></a>
+    <nav aria-label="Main">
+      <a href="/">Advisory board</a>
+      <a href="/architecture">Architecture</a>
+      <button class="btn small" id="logout" type="button">Log out</button>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidenav">
+      <div class="who"><div><strong id="who-name">…</strong><span class="muted" id="who-role"></span></div></div>
+      <div class="tabs" role="tablist" aria-label="Dashboard sections">
+        <button class="tab" role="tab" data-panel="forecast" aria-selected="true">Forecast &amp; level</button>
+        <button class="tab" role="tab" data-panel="advisories" aria-selected="false">Advisory history</button>
+        <button class="tab" role="tab" data-panel="reports" aria-selected="false">Flood reports</button>
+        <button class="tab" role="tab" data-panel="barangays" aria-selected="false" data-role="mdrrmo" hidden>Barangays &amp; thresholds</button>
+        <button class="tab" role="tab" data-panel="users" aria-selected="false" data-role="mdrrmo" hidden>Users</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Forecast -->
+      <section class="panel stack" id="panel-forecast" role="tabpanel">
+        <div class="card-head">
+          <h1>Forecast &amp; advisory level</h1>
+          <div class="toolbar">
+            <div class="field"><label for="fc-barangay">Barangay</label><select id="fc-barangay"></select></div>
+            <button class="btn" id="fc-refresh" type="button">Refresh</button>
+          </div>
+        </div>
+        <div id="fc-content"></div>
+      </section>
+
+      <!-- Advisories -->
+      <section class="panel stack" id="panel-advisories" role="tabpanel" hidden>
+        <div class="card-head">
+          <h1>Advisory history</h1>
+          <div class="toolbar">
+            <button class="btn" id="adv-export" type="button" data-role="official mdrrmo" hidden>Export CSV</button>
+            <button class="btn" id="adv-evaluate" type="button" data-role="mdrrmo" hidden>Run automatic evaluation</button>
+            <button class="btn primary" id="adv-new" type="button" data-role="official mdrrmo" hidden>Issue advisory</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Advisories per day (last 14 days)</h2></div>
+          <div class="chart-box"><canvas id="adv-chart" aria-label="Stacked bar chart of advisories per day by level" role="img"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="toolbar" style="margin-bottom:.75rem">
+            <div class="field"><label for="adv-filter-barangay">Barangay</label><select id="adv-filter-barangay"><option value="">All barangays</option></select></div>
+            <div class="field"><label for="adv-filter-level">Level</label>
+              <select id="adv-filter-level"><option value="">All levels</option><option>RED</option><option>ORANGE</option><option>YELLOW</option><option>NORMAL</option></select></div>
+            <div class="field"><label for="adv-filter-source">Source</label>
+              <select id="adv-filter-source"><option value="">Any</option><option value="auto">Automatic</option><option value="manual">Manual</option></select></div>
+          </div>
+          <div class="table-wrap" id="adv-table"></div>
+        </div>
+      </section>
+
+      <!-- Reports -->
+      <section class="panel stack" id="panel-reports" role="tabpanel" hidden>
+        <h1>Flood reports</h1>
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head"><h2 id="rep-list-title">Reports</h2>
+              <div class="field" style="margin:0"><label class="sr-only" for="rep-filter">Status</label>
+                <select id="rep-filter"><option value="">All statuses</option><option>pending</option><option>verified</option><option>dismissed</option></select></div>
+            </div>
+            <div class="table-wrap" id="rep-table"></div>
+          </div>
+          <form class="card" id="rep-form" novalidate>
+            <h2>Send a flood report</h2>
+            <p class="muted">Tell your barangay what you see on the ground. Officials verify each report.</p>
+            <div class="field"><label for="rep-barangay">Barangay</label><select id="rep-barangay" name="barangayId" required></select></div>
+            <div class="field"><label for="rep-level">Water level</label>
+              <select id="rep-level" name="waterLevel" required>
+                <option value="">Choose…</option><option value="ankle">Ankle-deep</option><option value="knee">Knee-deep</option>
+                <option value="waist">Waist-deep</option><option value="chest">Chest-deep</option></select></div>
+            <div class="field"><label for="rep-desc">What is happening?</label><textarea id="rep-desc" name="description" required minlength="10" maxlength="500" placeholder="Example: Water rising along the main road near the chapel."></textarea>
+              <p class="hint">10 to 500 characters.</p></div>
+            <p class="form-error" role="alert"></p>
+            <button class="btn primary" type="submit">Send report</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Barangays (MDRRMO) -->
+      <section class="panel stack" id="panel-barangays" role="tabpanel" hidden>
+        <div class="card-head"><h1>Barangays &amp; rainfall thresholds</h1><button class="btn primary" id="bgy-new" type="button">Add barangay</button></div>
+        <p class="muted">24-hour rainfall (mm) that triggers each level, and the river discharge (m³/s) that raises the level. Thresholds must increase: yellow &lt; orange &lt; red.</p>
+        <div class="card table-wrap" id="bgy-table"></div>
+      </section>
+
+      <!-- Users (MDRRMO) -->
+      <section class="panel stack" id="panel-users" role="tabpanel" hidden>
+        <div class="card-head"><h1>Users</h1><button class="btn primary" id="usr-new" type="button">Add user</button></div>
+        <div class="grid grid-3" id="usr-counts"></div>
+        <div class="card">
+          <div class="toolbar" style="margin-bottom:.75rem">
+            <div class="field"><label for="usr-filter">Role</label>
+              <select id="usr-filter"><option value="">All roles</option><option value="resident">Residents</option><option value="official">Barangay officials</option><option value="mdrrmo">MDRRMO staff</option></select></div>
+          </div>
+          <div class="table-wrap" id="usr-table"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dialog"><form method="dialog" id="dialog-form" novalidate></form></dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>
