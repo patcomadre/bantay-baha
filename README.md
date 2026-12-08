@@ -53,7 +53,13 @@ Screenshots:
 |---|---|
 | ![Advisory board on desktop](public/img/compare/engineered-desktop.png) | ![Advisory board on phone](public/img/compare/engineered-phone.png) |
 
-> Add dashboard screenshots (Forecast, Advisory history, Flood reports) to `docs/screenshots/` after logging in on the live site.
+Dashboard on the live site, logged in as MDRRMO staff (Dec 8, 2026, real Open-Meteo data during the dry season, so every barangay is NORMAL; the colored history comes from the seeded sample data):
+
+| Forecast & level | Advisory history |
+|---|---|
+| ![Forecast tab with hourly rain and 7-day river discharge charts](docs/screenshots/dashboard-forecast.png) | ![Advisory history with advisories per day chart](docs/screenshots/dashboard-advisory-history.png) |
+| **Flood reports** | **Barangays & thresholds** |
+| ![Flood reports list and report form](docs/screenshots/dashboard-flood-reports.png) | ![Barangays with their rainfall and river thresholds](docs/screenshots/dashboard-barangays.png) |
 
 ## 4. Tech stack
 
@@ -280,7 +286,9 @@ npm test
 
 To save the output again: `node --test --test-reporter=spec > docs/test-results.txt`
 
-> Add a screenshot of `npm test` passing as `docs/screenshots/npm-test.png`.
+`npm test` on Node 22.19 (Windows): 95 tests, 22 suites, all passing.
+
+![npm test output: 95 pass, 0 fail](docs/screenshots/npm-test.png)
 
 ## 13. Deployment
 
