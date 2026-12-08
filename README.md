@@ -343,4 +343,4 @@ Every member reviewed the code and can explain it without AI help (see the pract
 |---|---|---|
 | John Patrick Comadre | [`@patcomadre`](https://github.com/patcomadre) | Backend: API, database, seed, auth |
 | Rizalyn Cantong | [`@rizalyncantong5-cloud`](https://github.com/rizalyncantong5-cloud) | External API + advisory rules + tests |
-| _Member 3_ | `@username` | Frontend: dashboard, charts, map, architecture/compare pages, deployment |
+| Maricar Vinluan | [`@maricarvinluan`](https://github.com/maricarvinluan) | Frontend: dashboard, charts, map, architecture/compare pages, deployment |
