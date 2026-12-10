@@ -404,6 +404,54 @@ dialog {
 }
 dialog::backdrop { background: rgba(10, 25, 45, .55); }
 
+/* Advisory details dialog: level-colored header, key readings, message, reference. */
+dialog:has(.adv-view) { padding: 0; overflow: hidden; }
+.adv-view { --lv: var(--lv-normal); --lv-bg: var(--lv-normal-bg); --lv-dot: var(--lv-normal-dot); }
+.adv-view.lv-yellow { --lv: var(--lv-yellow); --lv-bg: var(--lv-yellow-bg); --lv-dot: var(--lv-yellow-dot); }
+.adv-view.lv-orange { --lv: var(--lv-orange); --lv-bg: var(--lv-orange-bg); --lv-dot: var(--lv-orange-dot); }
+.adv-view.lv-red { --lv: var(--lv-red); --lv-bg: var(--lv-red-bg); --lv-dot: var(--lv-red-dot); }
+.adv-head {
+  display: flex; align-items: center; gap: .9rem; padding: 1.15rem 1.25rem;
+  background: var(--lv-bg); border-bottom: 1px solid color-mix(in srgb, var(--lv-dot) 30%, transparent);
+}
+.adv-icon {
+  flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: #fff; color: var(--lv-dot); box-shadow: 0 2px 8px rgba(15, 42, 77, .12);
+}
+.adv-icon .icon { width: 26px; height: 26px; }
+.adv-title { flex: 1; min-width: 0; }
+.adv-title h2 { margin: 0; font-size: 1.25rem; color: var(--lv); }
+.adv-title p { margin: .15rem 0 0; display: flex; align-items: center; gap: .3rem; font-weight: 600; color: var(--text); }
+.adv-title p .icon { width: 16px; height: 16px; color: var(--muted); }
+.adv-x {
+  flex: none; align-self: flex-start; width: 34px; height: 34px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .7); color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.adv-x:hover { background: #fff; }
+.adv-meta { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 0; padding: 1rem 1.25rem 0; }
+.adv-meta dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.adv-meta dd { margin: .1rem 0 0; font-weight: 600; }
+.adv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; padding: 1rem 1.25rem 0; }
+.adv-stat { padding: .65rem .75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.adv-stat span { display: block; font-size: .78rem; color: var(--muted); }
+.adv-stat strong { font-size: 1.15rem; }
+.adv-stat small { font-size: .75rem; font-weight: 500; color: var(--muted); }
+.adv-msg {
+  margin: 1rem 1.25rem 0; padding: .8rem 1rem; line-height: 1.55;
+  border-left: 4px solid var(--lv-dot); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--surface-2);
+}
+.adv-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem 1.15rem; }
+.adv-ref { font-size: .82rem; color: var(--muted); }
+.adv-ref code { margin-left: .35rem; font-size: .85rem; color: var(--text); }
+@media (max-width: 520px) {
+  .adv-meta { grid-template-columns: 1fr; }
+  .adv-stats { gap: .4rem; }
+  .adv-stat { padding: .5rem .55rem; }
+  .adv-stat strong { font-size: 1rem; }
+  .adv-foot { flex-wrap: wrap; }
+  .adv-foot .btn { width: 100%; }
+}
+
 /* ---------- Auth page: copy of the login mockup ----------
    Wide screens: the stormy photo panel (with its curved edge) stays fixed on the left and the
    card floats on the light-blue side, overlapping the curve, at the mockup's proportions.
