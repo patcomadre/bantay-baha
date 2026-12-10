@@ -262,6 +262,19 @@ The server also seeds automatically when the database is empty (needed on Render
 
 All people, emails and phone numbers are made up. Every password is stored as a scrypt hash.
 
+**Data sources and assumptions.** The 24 barangays are sample data for the demo, not an official list:
+
+| Data | Where it comes from |
+|---|---|
+| Barangay and town names | Real places in low-lying Pangasinan towns, picked as examples of flood-prone areas; not checked against an official flood-hazard list |
+| Latitude and longitude | Approximate (near the right town, not the exact barangay center) |
+| Elevation and population | Estimated sample values, not from the PSA census or a survey |
+| Rainfall thresholds (yellow/orange/red mm per 24 h) and river safe level | Sample values: lower-lying barangays get lower thresholds. In real use MDRRMO sets them on the Barangays page |
+| Hourly rain bands (7.5 / 15 / 30 mm per hour) | Based on PAGASA rainfall warning levels |
+| Rain and river forecasts | Real, live from the Open-Meteo Forecast and Flood APIs |
+
+For real data: PSA 2020 Census (population), Project NOAH or HazardHunterPH (flood-prone areas), and thresholds from the Pangasinan PDRRMO / town MDRRMOs. MDRRMO staff can add or edit barangays without code changes.
+
 **Test login accounts (test accounts only)** — password for all: `Baha2026!`
 
 | Role | Email |
