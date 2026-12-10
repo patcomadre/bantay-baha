@@ -6,36 +6,123 @@
   <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <title>BantayBaha · Dashboard</title>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt=""> BantayBaha <small>Dashboard</small></a>
-    <nav aria-label="Main">
-      <a href="/">Advisory board</a>
-      <a href="/architecture">Architecture</a>
-      <button class="btn small" id="logout" type="button">Log out</button>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo-drop.webp" width="70" height="72" alt=""><span><strong>BantayBaha</strong><small>Pangasinan</small></span></a>
+    <div class="tabs" role="tablist" aria-label="Dashboard sections">
+      <button class="tab" role="tab" data-panel="overview" aria-selected="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Dashboard</button>
+      <button class="tab" role="tab" data-panel="forecast" aria-selected="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a5 5 0 1 1 1.5-9.8A6 6 0 0 1 19 9a4 4 0 0 1-1 6H7z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg>Forecast &amp; level</button>
+      <button class="tab" role="tab" data-panel="advisories" aria-selected="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Advisories</button>
+      <button class="tab" role="tab" data-panel="reports" aria-selected="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>Flood reports</button>
+      <button class="tab" role="tab" data-panel="barangays" aria-selected="false" data-role="mdrrmo" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Barangays &amp; thresholds</button>
+      <button class="tab" role="tab" data-panel="users" aria-selected="false" data-role="mdrrmo" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="7" r="2.5"/><path d="M17 13a5 5 0 0 1 5 5"/></svg>Users</button>
+    </div>
+    <nav class="side-links" aria-label="Main">
+      <a href="/architecture"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Architecture</a>
+      <a href="/compare"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg>Compare</a>
+      <a href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Public board</a>
     </nav>
-  </header>
-  <div class="shell">
-    <aside class="sidenav">
-      <div class="who"><div><strong id="who-name">…</strong><span class="muted" id="who-role"></span></div></div>
-      <div class="tabs" role="tablist" aria-label="Dashboard sections">
-        <button class="tab" role="tab" data-panel="forecast" aria-selected="true">Forecast &amp; level</button>
-        <button class="tab" role="tab" data-panel="advisories" aria-selected="false">Advisory history</button>
-        <button class="tab" role="tab" data-panel="reports" aria-selected="false">Flood reports</button>
-        <button class="tab" role="tab" data-panel="barangays" aria-selected="false" data-role="mdrrmo" hidden>Barangays &amp; thresholds</button>
-        <button class="tab" role="tab" data-panel="users" aria-selected="false" data-role="mdrrmo" hidden>Users</button>
+    <div class="side-account"><button class="btn on-navy block" id="logout" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Log out</button></div>
+    <div class="side-art" aria-hidden="true"></div>
+  </aside>
+  <div class="content">
+    <header class="topline">
+      <div class="search-box" role="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <label class="sr-only" for="search">Search barangay or town</label>
+        <input id="search" type="search" placeholder="Search barangay or town…" autocomplete="off" aria-keyshortcuts="Control+K">
+        <kbd aria-hidden="true">Ctrl + K</kbd>
       </div>
-    </aside>
-
+      <span class="spacer"></span>
+      <button class="icon-btn" id="bell" type="button" aria-label="Active advisories"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="bell-dot" id="bell-dot" hidden></span></button>
+      <div class="account-chip" title="Logged in">
+        <span class="avatar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <span class="who"><strong id="who-name">…</strong><span id="who-role"></span></span>
+      </div>
+    </header>
+    <section class="hero compact">
+      <div class="hero-inner">
+        <div>
+          <h1>Flood Advisory <span class="accent">Dashboard</span></h1>
+          <p id="hello-role">Loading your account…</p>
+        </div>
+        <div class="as-of">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <div><strong id="as-of">Loading…</strong><span id="as-of-count"></span></div>
+        </div>
+      </div>
+    </section>
     <main class="main">
+      <!-- Overview: same widgets as the public board -->
+      <section class="panel stack" id="panel-overview" role="tabpanel">
+        <section aria-label="Barangays per advisory level">
+        <div class="grid grid-4" id="level-tiles" aria-live="polite">
+          <div class="level-tile skeleton"></div><div class="level-tile skeleton"></div>
+          <div class="level-tile skeleton"></div><div class="level-tile skeleton"></div>
+        </div>
+        </section>
+      <section class="grid grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Map of monitored barangays</h2>
+            <span class="muted" style="font-size:.85rem">Color = latest advisory</span>
+          </div>
+          <div class="map-wrap">
+            <div id="map" role="region" aria-label="Map of barangays colored by advisory level"></div>
+            <div class="legend">
+              <h3>Legend</h3>
+              <ul>
+                <li><span class="dot" style="background:#d62828"></span><span><strong>Red advisory</strong>Serious flooding expected</span></li>
+                <li><span class="dot" style="background:#f07c00"></span><span><strong>Orange advisory</strong>Flooding threatening</span></li>
+                <li><span class="dot" style="background:#f2c200"></span><span><strong>Yellow advisory</strong>Flooding possible</span></li>
+                <li><span class="dot" style="background:#2e7d5b"></span><span><strong>Normal</strong>No flood threat</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v9M5 16.5v-2.5h14v2.5"/></svg>Barangays</h2>
+            <span class="muted" style="font-size:.85rem" id="list-note">Highest level first</span>
+          </div>
+          <ul class="list" id="barangay-list" aria-live="polite"><li class="empty"><div class="state" role="status">Loading…</div></li></ul>
+        </div>
+      </section>
+
+      <section class="grid grid-2 even">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Active advisories</h2>
+            <a class="link-more" href="#" id="view-all">View all <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div id="active" aria-live="polite"><div class="state" role="status">Loading…</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a5 5 0 1 1 1.5-9.8A6 6 0 0 1 19 9a4 4 0 0 1-1 6H7z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg>Weather &amp; flood readings</h2>
+            <span class="updated" id="readings-updated"></span>
+          </div>
+          <div class="readings-head" style="margin-bottom:1rem">
+            <label class="sr-only" for="readings-barangay">Barangay for readings</label>
+            <select id="readings-barangay" disabled><option>Loading…</option></select>
+            <button class="btn small" id="readings-refresh" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4.5L20 15"/><path d="M20 20v-5h-5"/></svg>Refresh</button>
+          </div>
+          <div id="readings" aria-live="polite"><div class="state" role="status">Loading…</div></div>
+        </div>
+      </section>
+
+      </section>
+
       <!-- Forecast -->
-      <section class="panel stack" id="panel-forecast" role="tabpanel">
+      <section class="panel stack" id="panel-forecast" role="tabpanel" hidden>
         <div class="card-head">
-          <h1>Forecast &amp; advisory level</h1>
+          <h2 class="h1">Forecast &amp; advisory level</h2>
           <div class="toolbar">
             <div class="field"><label for="fc-barangay">Barangay</label><select id="fc-barangay"></select></div>
             <button class="btn" id="fc-refresh" type="button">Refresh</button>
@@ -47,7 +134,7 @@
       <!-- Advisories -->
       <section class="panel stack" id="panel-advisories" role="tabpanel" hidden>
         <div class="card-head">
-          <h1>Advisory history</h1>
+          <h2 class="h1">Advisory history</h2>
           <div class="toolbar">
             <button class="btn" id="adv-export" type="button" data-role="official mdrrmo" hidden>Export CSV</button>
             <button class="btn" id="adv-evaluate" type="button" data-role="mdrrmo" hidden>Run automatic evaluation</button>
@@ -72,7 +159,7 @@
 
       <!-- Reports -->
       <section class="panel stack" id="panel-reports" role="tabpanel" hidden>
-        <h1>Flood reports</h1>
+        <h2 class="h1">Flood reports</h2>
         <div class="grid grid-2">
           <div class="card">
             <div class="card-head"><h2 id="rep-list-title">Reports</h2>
@@ -99,14 +186,14 @@
 
       <!-- Barangays (MDRRMO) -->
       <section class="panel stack" id="panel-barangays" role="tabpanel" hidden>
-        <div class="card-head"><h1>Barangays &amp; rainfall thresholds</h1><button class="btn primary" id="bgy-new" type="button">Add barangay</button></div>
+        <div class="card-head"><h2 class="h1">Barangays &amp; rainfall thresholds</h2><button class="btn primary" id="bgy-new" type="button">Add barangay</button></div>
         <p class="muted">24-hour rainfall (mm) that triggers each level, and the river discharge (m³/s) that raises the level. Thresholds must increase: yellow &lt; orange &lt; red.</p>
         <div class="card table-wrap" id="bgy-table"></div>
       </section>
 
       <!-- Users (MDRRMO) -->
       <section class="panel stack" id="panel-users" role="tabpanel" hidden>
-        <div class="card-head"><h1>Users</h1><button class="btn primary" id="usr-new" type="button">Add user</button></div>
+        <div class="card-head"><h2 class="h1">Users</h2><button class="btn primary" id="usr-new" type="button">Add user</button></div>
         <div class="grid grid-3" id="usr-counts"></div>
         <div class="card">
           <div class="toolbar" style="margin-bottom:.75rem">
@@ -118,9 +205,11 @@
       </section>
     </main>
   </div>
+</div>
 
   <dialog id="dialog"><form method="dialog" id="dialog-form" novalidate></form></dialog>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script type="module" src="/js/dashboard.js"></script>
 </body>

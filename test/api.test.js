@@ -80,6 +80,15 @@ describe('auth', () => {
     const res = await request('POST', '/api/auth/register', { body: { fullName: 'Dup', email: 'resident01@bantaybaha.test', password: 'Flood1234', barangayId: 1 } });
     assert.equal(res.status, 409);
   });
+  test('login also works with the username (part before @)', async () => {
+    const res = await request('POST', '/api/auth/login', { body: { email: 'MDRRMO01', password: SAMPLE_PASSWORD } });
+    assert.equal(res.status, 200);
+    assert.equal(res.body.user.email, 'mdrrmo01@bantaybaha.test');
+  });
+  test('unknown username returns 401', async () => {
+    const res = await request('POST', '/api/auth/login', { body: { email: 'nobody99', password: SAMPLE_PASSWORD } });
+    assert.equal(res.status, 401);
+  });
   test('wrong password returns 401', async () => {
     const res = await request('POST', '/api/auth/login', { body: { email: 'resident01@bantaybaha.test', password: 'nope12345' } });
     assert.equal(res.status, 401);

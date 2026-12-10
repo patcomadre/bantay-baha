@@ -2,14 +2,30 @@
 const TOKEN_KEY = 'bantaybaha.token';
 const USER_KEY = 'bantaybaha.user';
 
+// The login lives in sessionStorage (cleared when the browser closes) unless the user ticks
+// "Remember me", which keeps it in localStorage until the token expires (12 hours) or they log out.
+const stores = () => {
+  const list = [];
+  try { list.push(sessionStorage, localStorage); } catch { /* storage blocked */ }
+  return list;
+};
+const read = (key) => stores().map((s) => s.getItem(key)).find(Boolean) ?? null;
+
 export const session = {
-  get token() { try { return sessionStorage.getItem(TOKEN_KEY); } catch { return null; } },
-  get user() { try { return JSON.parse(sessionStorage.getItem(USER_KEY) ?? 'null'); } catch { return null; } },
-  save(token, user) {
-    try { sessionStorage.setItem(TOKEN_KEY, token); sessionStorage.setItem(USER_KEY, JSON.stringify(user)); } catch { /* storage blocked */ }
+  get token() { return read(TOKEN_KEY); },
+  get user() { try { return JSON.parse(read(USER_KEY) ?? 'null'); } catch { return null; } },
+  // remember: true = localStorage, false = sessionStorage, undefined = keep where it is now.
+  save(token, user, remember) {
+    try {
+      const keep = remember ?? Boolean(localStorage.getItem(TOKEN_KEY));
+      this.clear();
+      const store = keep ? localStorage : sessionStorage;
+      store.setItem(TOKEN_KEY, token);
+      store.setItem(USER_KEY, JSON.stringify(user));
+    } catch { /* storage blocked */ }
   },
   clear() {
-    try { sessionStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(USER_KEY); } catch { /* storage blocked */ }
+    stores().forEach((s) => { s.removeItem(TOKEN_KEY); s.removeItem(USER_KEY); });
   }
 };
 

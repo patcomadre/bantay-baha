@@ -6,73 +6,90 @@
   <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/styles.css">
   <title>BantayBaha · Log in</title>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt=""> BantayBaha <small>Pangasinan</small></a>
-    <nav aria-label="Main">
-      <a href="/#advisories">Advisories</a>
-      <a href="/architecture">Architecture</a>
-      <a href="/compare">Compare</a>
-      <a href="/dashboard" id="nav-dashboard" hidden>Dashboard</a>
-      <a href="/login" id="nav-login" class="btn primary small">Log in</a>
-    </nav>
-  </header>
-  <main class="auth-wrap">
-    <section class="card">
-      <div class="tabs-inline" role="tablist">
-        <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="login-form">Log in</button>
-        <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="register-form">Create resident account</button>
+<div class="auth-page">
+  <section class="auth-hero">
+    <!-- Photo panel cut from the design mockup (curved edge on wide screens, plain crop on phones). -->
+    <picture>
+      <source media="(min-width: 1000px) and (min-aspect-ratio: 13/10)" srcset="/img/login-panel.webp" width="1066" height="941">
+      <img class="auth-hero-img" src="/img/login-hero.webp" width="872" height="941" alt="">
+    </picture>
+    <a class="auth-home" href="/" aria-label="BantayBaha Pangasinan: back to the public advisory board"></a>
+    <div class="sr-only">
+      <p>BantayBaha Pangasinan, Flood Monitoring and Advisory System.</p>
+      <p>Flood updates for a safer Pangasinan: barangay monitoring, flood advisories, water level and weather.</p>
+    </div>
+  </section>
+
+  <main class="auth-side">
+    <section class="auth-card">
+      <div class="auth-logo">
+        <img src="/img/login-logo.webp" width="136" height="124" alt="">
+        <div><span class="name">Bantay<span class="accent">Baha</span></span><span class="place">Pangasinan</span></div>
       </div>
-      <p class="banner" id="expired" hidden>Your session expired. Please log in again.</p>
 
-      <form id="login-form" novalidate>
-        <div class="field"><label for="login-email">Email</label><input id="login-email" name="email" type="email" autocomplete="username" required></div>
-        <div class="field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
-        <p class="form-error" role="alert"></p>
-        <button class="btn primary" type="submit">Log in</button>
-      </form>
+      <div id="login-view">
+        <h1>Log In</h1>
+        <p class="auth-sub">Access the Flood Advisory Dashboard</p>
+        <p class="banner" id="expired" hidden>Your session expired. Please log in again.</p>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label class="sr-only" for="login-email">Email or username</label>
+            <div class="input-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <input id="login-email" name="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Email or Username" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="sr-only" for="login-password">Password</label>
+            <div class="input-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+              <button class="reveal" id="toggle-password" type="button" aria-label="Show password" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="auth-row">
+            <label class="check"><input type="checkbox" id="remember"> Remember me</label>
+            <button class="link-btn" id="forgot" type="button" aria-expanded="false" aria-controls="forgot-help">Forgot password?</button>
+          </div>
+          <p class="auth-help" id="forgot-help" hidden>Ask your barangay office or the MDRRMO. MDRRMO staff can set a new temporary password for your account from the Users page.</p>
+          <p class="form-error" role="alert"></p>
+          <button class="btn primary auth-submit" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/></svg>Log In</button>
+        </form>
+        <p class="auth-switch">New resident? <button class="link-btn" id="show-register" type="button">Create an account</button></p>
+      </div>
 
-      <form id="register-form" novalidate hidden>
-        <div class="field"><label for="reg-name">Full name</label><input id="reg-name" name="fullName" autocomplete="name" required minlength="3" maxlength="80"></div>
-        <div class="field"><label for="reg-email">Email</label><input id="reg-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="form-row">
-          <div class="field"><label for="reg-barangay">Barangay</label><select id="reg-barangay" name="barangayId" required><option value="">Loading…</option></select></div>
-          <div class="field"><label for="reg-phone">Mobile (optional)</label><input id="reg-phone" name="phone" inputmode="tel" placeholder="09171234567"></div>
-        </div>
-        <div class="field">
-          <label for="reg-password">Password</label>
-          <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8">
-          <p class="hint">At least 8 characters, with letters and numbers.</p>
-        </div>
-        <p class="form-error" role="alert"></p>
-        <button class="btn primary" type="submit">Create account</button>
-      </form>
+      <div id="register-view" hidden>
+        <h1>Create account</h1>
+        <p class="auth-sub">Residents get advisories for their barangay and can send flood reports.</p>
+        <form id="register-form" novalidate>
+          <div class="field"><label for="reg-name">Full name</label><input id="reg-name" name="fullName" autocomplete="name" required minlength="3" maxlength="80"></div>
+          <div class="field"><label for="reg-email">Email</label><input id="reg-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="form-row">
+            <div class="field"><label for="reg-barangay">Barangay</label><select id="reg-barangay" name="barangayId" required><option value="">Loading…</option></select></div>
+            <div class="field"><label for="reg-phone">Mobile (optional)</label><input id="reg-phone" name="phone" inputmode="tel" placeholder="09171234567"></div>
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8">
+            <p class="hint">At least 8 characters, with letters and numbers.</p>
+          </div>
+          <p class="form-error" role="alert"></p>
+          <button class="btn primary auth-submit" type="submit">Create account</button>
+        </form>
+        <p class="auth-help">This form creates <strong>resident</strong> accounts only. Barangay officials and MDRRMO staff get their accounts from the MDRRMO.</p>
+        <p class="auth-switch">Already have an account? <button class="link-btn" id="show-login" type="button">Log in</button></p>
+      </div>
+      <img class="auth-art" src="/img/login-card-art.webp" width="672" height="166" alt="">
     </section>
-
-    <aside class="card demo-accounts">
-      <h2>Test accounts</h2>
-      <p class="muted">Sample accounts for the panel (fictional people). Password for all: <code>Baha2026!</code></p>
-      <table>
-        <thead><tr><th>Role</th><th>Email</th></tr></thead>
-        <tbody>
-          <tr><td>Resident</td><td><code>resident01@bantaybaha.test</code></td></tr>
-          <tr><td>Barangay official</td><td><code>official01@bantaybaha.test</code></td></tr>
-          <tr><td>MDRRMO staff</td><td><code>mdrrmo01@bantaybaha.test</code></td></tr>
-        </tbody>
-      </table>
-      <p class="muted" style="margin-top:.75rem">Numbers 01 to 25 (residents) and 01 to 20 (officials, MDRRMO) all work.</p>
-      <h3 style="margin-top:1rem">What each role can do</h3>
-      <ul>
-        <li><strong>Resident</strong>: see forecasts and advisories, send and manage own flood reports.</li>
-        <li><strong>Barangay official</strong>: issue advisories for their barangay, verify reports, export history.</li>
-        <li><strong>MDRRMO</strong>: run automatic evaluation, manage barangay thresholds, advisories and users.</li>
-      </ul>
-    </aside>
   </main>
+</div>
   <script type="module" src="/js/login.js"></script>
 </body>
 </html>

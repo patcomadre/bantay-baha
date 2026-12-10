@@ -8,6 +8,11 @@ export async function findUserByEmail(email) {
   return getDb().prepare('SELECT * FROM users WHERE email = ?').get(email) ?? null;
 }
 
+// Username = the part of the email before "@" (mdrrmo01 for mdrrmo01@bantaybaha.test).
+export async function findUsersByUsername(username) {
+  return getDb().prepare("SELECT * FROM users WHERE lower(substr(email, 1, instr(email, '@') - 1)) = ?").all(username);
+}
+
 export async function findUserById(id) {
   return getDb().prepare(`SELECT ${PUBLIC_COLUMNS} FROM users u
                           LEFT JOIN barangays b ON b.id = u.barangay_id WHERE u.id = ?`).get(id) ?? null;

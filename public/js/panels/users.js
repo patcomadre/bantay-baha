@@ -22,8 +22,9 @@ async function load() {
         <td data-label="Role">${esc(u.role)}</td>
         <td data-label="Barangay">${u.barangay_name ? `${esc(u.barangay_name)}, ${esc(u.municipality)}` : '—'}</td>
         <td data-label="Joined">${formatDate(u.created_at, false)}</td>
-        <td data-label="Actions">${u.id === ctx.user.id ? '<span class="muted">You</span>' : `<button class="btn small danger" data-delete="${u.id}">Delete</button>`}</td>
+        <td data-label="Actions">${u.id === ctx.user.id ? '<span class="muted">You</span>' : `<span class="actions"><button class="btn small" data-reset="${u.id}">Reset password</button><button class="btn small danger" data-delete="${u.id}">Delete</button></span>`}</td>
       </tr>`).join('')}</tbody></table>`;
+    box.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', () => resetPassword(users.find((u) => u.id === Number(b.dataset.reset)))));
     box.querySelectorAll('[data-delete]').forEach((b) => b.addEventListener('click', () => remove(users.find((u) => u.id === Number(b.dataset.delete)))));
   } catch (err) {
     box.innerHTML = errorState(err.message);
@@ -46,6 +47,21 @@ function create() {
       await api('/users', { method: 'POST', body: { ...data, barangayId: data.barangayId ? Number(data.barangayId) : null } });
       toast('User created');
       load();
+    }
+  });
+}
+
+// Sets a temporary password for a user who forgot theirs (PUT /api/users/:id).
+function resetPassword(u) {
+  openFormDialog({
+    title: `Reset password for ${u.full_name}`,
+    submitLabel: 'Set new password',
+    body: `
+      <p class="muted">Give the new temporary password to the user in person or by phone. They can log in with it right away.</p>
+      <div class="field"><label for="u-newpass">New temporary password</label><input id="u-newpass" name="password" type="password" autocomplete="new-password" required><p class="hint">8+ characters with letters and numbers.</p></div>`,
+    onSubmit: async (data) => {
+      await api(`/users/${u.id}`, { method: 'PUT', body: { password: data.password } });
+      toast('Password reset');
     }
   });
 }

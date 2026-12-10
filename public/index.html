@@ -6,75 +6,134 @@
   <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <title>BantayBaha · Flood advisories</title>
   <meta name="description" content="Weather and flood advisories for low-lying barangays in Pangasinan, from Open-Meteo forecasts and barangay rainfall thresholds.">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt=""> BantayBaha <small>Pangasinan</small></a>
-    <nav aria-label="Main">
-      <a href="/#advisories">Advisories</a>
-      <a href="/architecture">Architecture</a>
-      <a href="/compare">Compare</a>
-      <a href="/dashboard" id="nav-dashboard" hidden>Dashboard</a>
-      <a href="/login" id="nav-login" class="btn primary small">Log in</a>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo-drop.webp" width="70" height="72" alt=""><span><strong>BantayBaha</strong><small>Pangasinan</small></span></a>
+    <nav class="side-links" aria-label="Main">
+      <a href="/" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Advisory board</a>
+      <a href="/#advisories"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Advisories</a>
+      <a href="/architecture"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Architecture</a>
+      <a href="/compare"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg>Compare</a>
     </nav>
-  </header>
-  <main class="container stack">
-    <section aria-labelledby="status-title">
-      <div class="card-head">
+    <div class="side-art" aria-hidden="true"></div>
+  </aside>
+
+  <div class="content">
+    <header class="topline">
+      <div class="search-box" role="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <label class="sr-only" for="search">Search barangay or town</label>
+        <input id="search" type="search" placeholder="Search barangay or town…" autocomplete="off" aria-keyshortcuts="Control+K">
+        <kbd aria-hidden="true">Ctrl + K</kbd>
+      </div>
+      <span class="spacer"></span>
+      <a href="/dashboard" id="nav-dashboard" class="account-link" hidden><span class="avatar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="label">My dashboard</span></a>
+      <a href="/login" id="nav-login" class="account-link"><span class="avatar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="label">Log in</span></a>
+    </header>
+
+    <section class="hero" aria-labelledby="status-title">
+      <div class="hero-inner">
         <div>
-          <h1 id="status-title">Flood advisory status</h1>
-          <p class="muted" id="as-of">Loading the latest advisories…</p>
+          <h1 id="status-title">Flood Advisory <span class="accent">Dashboard</span></h1>
+          <p>Advisory levels for low-lying barangays in Pangasinan, updated from the latest forecast.</p>
         </div>
-      </div>
-      <div class="grid grid-4" id="level-tiles" aria-live="polite">
-        <div class="level-tile skeleton" style="height:76px"></div><div class="level-tile skeleton" style="height:76px"></div>
-        <div class="level-tile skeleton" style="height:76px"></div><div class="level-tile skeleton" style="height:76px"></div>
+        <div class="as-of">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <div><strong id="as-of">Loading the latest advisories…</strong><span id="as-of-count"></span></div>
+        </div>
       </div>
     </section>
 
-    <section class="grid grid-2">
-      <div class="card">
-        <div class="card-head"><h2>Map of monitored barangays</h2><span class="muted" style="font-size:.85rem">Color = latest advisory</span></div>
-        <div id="map" role="region" aria-label="Map of barangays colored by advisory level"></div>
-      </div>
-      <div class="card">
+    <main class="container overlap stack">
+      <section aria-label="Barangays per advisory level">
+        <div class="grid grid-4" id="level-tiles" aria-live="polite">
+          <div class="level-tile skeleton"></div><div class="level-tile skeleton"></div>
+          <div class="level-tile skeleton"></div><div class="level-tile skeleton"></div>
+        </div>
+      </section>
+
+      <section class="grid grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Map of monitored barangays</h2>
+            <span class="muted" style="font-size:.85rem">Color = latest advisory</span>
+          </div>
+          <div class="map-wrap">
+            <div id="map" role="region" aria-label="Map of barangays colored by advisory level"></div>
+            <div class="legend">
+              <h3>Legend</h3>
+              <ul>
+                <li><span class="dot" style="background:#d62828"></span><span><strong>Red advisory</strong>Serious flooding expected</span></li>
+                <li><span class="dot" style="background:#f07c00"></span><span><strong>Orange advisory</strong>Flooding threatening</span></li>
+                <li><span class="dot" style="background:#f2c200"></span><span><strong>Yellow advisory</strong>Flooding possible</span></li>
+                <li><span class="dot" style="background:#2e7d5b"></span><span><strong>Normal</strong>No flood threat</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v9M5 16.5v-2.5h14v2.5"/></svg>Barangays</h2>
+            <span class="muted" style="font-size:.85rem" id="list-note">Highest level first</span>
+          </div>
+          <ul class="list" id="barangay-list" aria-live="polite"><li class="empty"><div class="state" role="status">Loading…</div></li></ul>
+        </div>
+      </section>
+
+      <section class="grid grid-2 even">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Active advisories</h2>
+            <a class="link-more" href="#advisories">View all <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div id="active" aria-live="polite"><div class="state" role="status">Loading…</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a5 5 0 1 1 1.5-9.8A6 6 0 0 1 19 9a4 4 0 0 1-1 6H7z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg>Weather &amp; flood readings</h2>
+            <span class="updated" id="readings-updated"></span>
+          </div>
+          <div class="readings-head" style="margin-bottom:1rem">
+            <label class="sr-only" for="readings-barangay">Barangay for readings</label>
+            <select id="readings-barangay" disabled><option>Loading…</option></select>
+            <button class="btn small" id="readings-refresh" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4.5L20 15"/><path d="M20 20v-5h-5"/></svg>Refresh</button>
+          </div>
+          <div id="readings" aria-live="polite"><div class="state" role="status">Loading…</div></div>
+        </div>
+      </section>
+
+      <section class="card" id="advisories" aria-labelledby="feed-title">
         <div class="card-head">
-          <h2>Barangays</h2>
-          <label class="sr-only" for="search">Search barangay</label>
-          <input id="search" type="search" placeholder="Search barangay or town" style="max-width:220px">
+          <h2 class="card-title" id="feed-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Advisory history</h2>
+          <label class="sr-only" for="feed-level">Filter by level</label>
+          <select id="feed-level" style="max-width:180px">
+            <option value="">All levels</option><option>RED</option><option>ORANGE</option><option>YELLOW</option><option>NORMAL</option>
+          </select>
         </div>
-        <ul class="list" id="barangay-list"><li>Loading…</li></ul>
-      </div>
-    </section>
+        <ul class="feed" id="feed"></ul>
+      </section>
 
-    <section class="card" id="advisories" aria-labelledby="feed-title">
-      <div class="card-head">
-        <h2 id="feed-title">Latest advisories</h2>
-        <label class="sr-only" for="feed-level">Filter by level</label>
-        <select id="feed-level" style="max-width:180px">
-          <option value="">All levels</option><option>RED</option><option>ORANGE</option><option>YELLOW</option><option>NORMAL</option>
-        </select>
-      </div>
-      <ul class="feed" id="feed"></ul>
-    </section>
-
-    <section class="card">
-      <h2>What the levels mean</h2>
-      <div class="grid grid-4">
-        <div class="level-tile lv-NORMAL"><strong>Normal</strong><p>No flood threat. Stay updated.</p></div>
-        <div class="level-tile lv-YELLOW"><strong>Yellow</strong><p>Flooding possible in low-lying areas. Monitor.</p></div>
-        <div class="level-tile lv-ORANGE"><strong>Orange</strong><p>Flooding threatening. Prepare to evacuate.</p></div>
-        <div class="level-tile lv-RED"><strong>Red</strong><p>Serious flooding expected. Evacuate.</p></div>
-      </div>
-      <p class="muted" style="margin-top:.75rem">Levels are computed from the Open-Meteo forecast (next 24 hours of rain and the heaviest hour) and Open-Meteo Flood API river discharge, compared with each barangay's own thresholds set by MDRRMO.</p>
-    </section>
-  </main>
-  <footer class="site">BantayBaha · ELEC3 case study (CS-27) · Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</footer>
+      <section class="card">
+        <h2>What the levels mean</h2>
+        <div class="grid grid-4">
+          <div class="level-tile plain lv-NORMAL"><strong>Normal</strong><p>No flood threat. Stay updated.</p></div>
+          <div class="level-tile plain lv-YELLOW"><strong>Yellow</strong><p>Flooding possible in low-lying areas. Monitor.</p></div>
+          <div class="level-tile plain lv-ORANGE"><strong>Orange</strong><p>Flooding threatening. Prepare to evacuate.</p></div>
+          <div class="level-tile plain lv-RED"><strong>Red</strong><p>Serious flooding expected. Evacuate.</p></div>
+        </div>
+        <p class="muted" style="margin-top:1rem">Levels are computed from the Open-Meteo forecast (next 24 hours of rain and the heaviest hour) and Open-Meteo Flood API river discharge, compared with each barangay's own thresholds set by MDRRMO. This is an early-warning aid, not an official PAGASA warning.</p>
+      </section>
+    </main>
+    <footer class="site">BantayBaha · ELEC3 case study (CS-27) · Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</footer>
+  </div>
+</div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script type="module" src="/js/home.js"></script>
 </body>
