@@ -45,7 +45,7 @@ Flood advisories for low-lying Pangasinan barangays, computed from free Open-Met
 | Caching of API results in SQLite (30 min), stale-copy fallback when Open-Meteo is down | `src/services/weatherService.js` |
 | Flood reports: create, edit while pending, verify/dismiss, delete | Dashboard → Flood reports |
 | User management with role counts | Dashboard → Users (MDRRMO) |
-| Light and dark mode, phone layout, keyboard-friendly dialogs | everywhere |
+| Navy sidebar layout with a light content area, phone layout, keyboard-friendly dialogs | everywhere |
 
 Screenshots:
 
@@ -53,10 +53,12 @@ Screenshots:
 |---|---|
 | ![Advisory board on desktop](public/img/compare/engineered-desktop.png) | ![Advisory board on phone](public/img/compare/engineered-phone.png) |
 
-Dashboard on the live site, logged in as MDRRMO staff (Dec 8, 2026, real Open-Meteo data during the dry season, so every barangay is NORMAL; the colored history comes from the seeded sample data):
+Dashboard logged in as MDRRMO staff (Dec 11, 2026, real Open-Meteo data during the dry season, so every barangay is NORMAL; the colored history comes from the seeded sample data):
 
-| Forecast & level | Advisory history |
+| Log in | Dashboard overview |
 |---|---|
+| ![Log in page: email or username, password, remember me](docs/screenshots/login.png) | ![Dashboard overview: level tiles, map, barangay list, active advisories](docs/screenshots/dashboard-overview.png) |
+| **Forecast & level** | **Advisory history** |
 | ![Forecast tab with hourly rain and 7-day river discharge charts](docs/screenshots/dashboard-forecast.png) | ![Advisory history with advisories per day chart](docs/screenshots/dashboard-advisory-history.png) |
 | **Flood reports** | **Barangays & thresholds** |
 | ![Flood reports list and report form](docs/screenshots/dashboard-flood-reports.png) | ![Barangays with their rainfall and river thresholds](docs/screenshots/dashboard-barangays.png) |
@@ -68,7 +70,7 @@ Dashboard on the live site, logged in as MDRRMO staff (Dec 8, 2026, real Open-Me
 | Language / runtime | JavaScript, **Node.js 22.13+** (tested on 22.19.0), ES Modules (`"type": "module"`) |
 | Framework | Express 5 |
 | Database | SQLite through Node's built-in `node:sqlite` (no native package to compile) |
-| Frontend | HTML, CSS (hand-written, light/dark), vanilla JS modules, **Chart.js 4.4.1**, **Leaflet 1.9.4** + OpenStreetMap tiles |
+| Frontend | HTML, CSS (hand-written, light theme), vanilla JS modules, **Chart.js 4.4.1**, **Leaflet 1.9.4** + OpenStreetMap tiles |
 | npm packages | `express`, `helmet`, `cors` · dev: `eslint`, `@eslint/js`, `globals` |
 | Built-in modules | `node:crypto`, `node:fs`, `node:path`, `node:events`, `node:url`, `node:util`, `node:sqlite`, `node:test`, `node:assert`, `node:child_process` |
 | Testing | Node.js built-in test runner (`node --test`) with `mock.method()` for Open-Meteo |
@@ -141,7 +143,7 @@ A ready-to-run request file is in [`docs/api.http`](docs/api.http) (VS Code REST
 |---|---|---|---|---|---|
 | GET | `/api/health` | Server status | — | `{ "status": "ok", "time": "...", "uptimeSeconds": 12 }` | Public |
 | POST | `/api/auth/register` | Create a resident account | `{ fullName, email, password, barangayId, phone? }` | `201 { token, user }` · 400 invalid · 409 email used | Public |
-| POST | `/api/auth/login` | Log in | `{ email, password }` | `200 { token, user }` · 401 wrong | Public |
+| POST | `/api/auth/login` | Log in (email, or username = part before @) | `{ email, password }` | `200 { token, user }` · 401 wrong | Public |
 | GET | `/api/auth/me` | Current user | — | `{ user: { id, full_name, role, barangay_id, ... } }` | Logged in |
 | GET | `/api/barangays` | All barangays with thresholds and `current_level` | — | `{ barangays: [ { id, name, municipality, yellow_mm, ..., current_level } ] }` | Public |
 | GET | `/api/barangays/:id` | One barangay | — | `{ barangay }` · 404 | Public |
@@ -274,7 +276,7 @@ All people, emails and phone numbers are made up. Every password is stored as a 
 npm test
 ```
 
-**95 tests, 0 failing** (output saved in [`docs/test-results.txt`](docs/test-results.txt)). No test needs the internet: Open-Meteo is replaced with `mock.method(globalThis, 'fetch', ...)`.
+**97 tests, 0 failing** (output saved in [`docs/test-results.txt`](docs/test-results.txt)). No test needs the internet: Open-Meteo is replaced with `mock.method(globalThis, 'fetch', ...)`.
 
 | File | Covers |
 |---|---|
@@ -286,9 +288,9 @@ npm test
 
 To save the output again: `node --test --test-reporter=spec > docs/test-results.txt`
 
-`npm test` on Node 22.19 (Windows): 95 tests, 22 suites, all passing.
+`npm test` on Node 22.19 (Windows): 97 tests, 22 suites, all passing.
 
-![npm test output: 95 pass, 0 fail](docs/screenshots/npm-test.png)
+![npm test output: 97 pass, 0 fail](docs/screenshots/npm-test.png)
 
 ## 13. Deployment
 
@@ -330,10 +332,10 @@ The unreviewed AI output is kept in [`ai-slop/`](ai-slop/) (never deployed). The
 | Validation | None on client or server; negative rain accepted | Every POST/PUT validated on the server; instant field messages in the browser |
 | Error handling | Crashes if Open-Meteo is down | 5 s timeout, friendly 503, stale cache fallback, one JSON error format |
 | Security | Hard-coded "API key", no login or roles | scrypt hashes, signed tokens, role checks, helmet CSP, secrets in `.env` |
-| Accessibility | White text on bright gradient, emoji headings, no labels | Labels on every field, focus rings, live regions, level shown as color **and** text, dark mode |
+| Accessibility | White text on bright gradient, emoji headings, no labels | Labels on every field, focus rings, live regions, level shown as color **and** text, high-contrast text on light cards |
 | Responsiveness | Fixed 1400 px width, cut off on phones | Fluid grid, tables turn into cards on phones |
 | Performance | Tailwind play CDN compiles CSS in the browser; API called on every request | Static CSS; Open-Meteo cached 30 min in SQLite |
-| Tests | None; fails 19 of our 23 rule tests | 95 tests incl. mocked external API and endpoints |
+| Tests | None; fails 19 of our 23 rule tests | 97 tests incl. mocked external API and endpoints |
 | Documentation | None | This README, architecture page, endpoint table, `docs/api.http` |
 
 ## 15. AI usage disclosure
@@ -341,6 +343,7 @@ The unreviewed AI output is kept in [`ai-slop/`](ai-slop/) (never deployed). The
 | Tool | Used for |
 |---|---|
 | Claude Code (Anthropic) | Generating the first version of the code, tests, architecture page and this README from our case brief and the ELEC3 requirements; we then reviewed, ran and tested it |
+| Claude Code (Anthropic), UI redesign | Building the navy-sidebar layout, dashboard overview and login page from our own design mockups (the photo art is cropped from those mockups), and adding username login; we checked it on desktop and phone |
 | Single-prompt AI output | The intentionally unreviewed "AI slop" version in `ai-slop/` |
 
 Every member reviewed the code and can explain it without AI help (see the practice questions in the ELEC3 guide, section 14).
