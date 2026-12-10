@@ -6,7 +6,7 @@
   <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/styles.css">
   <title>BantayBaha · AI slop vs engineered</title>
   <style>
@@ -14,39 +14,46 @@
     .shots > * { min-width: 0; }
     .shots figure { margin: 0; }
     .shots figure, .phones figure { min-width: 0; margin: 0; }
-    .phones img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; display: block; }
+    .phones img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; display: block; }
     .phones figcaption { font-size: .85rem; color: var(--muted); margin-top: .35rem; }
-    .shots img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; display: block; }
+    .shots img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; display: block; }
     .shots figcaption { font-size: .85rem; color: var(--muted); margin-top: .35rem; }
     .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 1rem; justify-content: center; }
-    pre { background: var(--surface-2); border-radius: 8px; padding: .8rem; overflow-x: auto; font: 12.5px/1.5 var(--mono); margin: 0; }
+    pre { background: var(--surface-2); border-radius: 10px; padding: .8rem; overflow-x: auto; font: 12.5px/1.5 var(--mono); margin: 0; }
     .bad { color: var(--danger); font-weight: 600; }
     .good { color: var(--ok); font-weight: 600; }
     @media (max-width: 760px) { .shots { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt=""> BantayBaha <small>Pangasinan</small></a>
-    <nav aria-label="Main">
-      <a href="/#advisories">Advisories</a>
-      <a href="/architecture">Architecture</a>
-      <a href="/compare">Compare</a>
-      <a href="/dashboard" id="nav-dashboard" hidden>Dashboard</a>
-      <a href="/login" id="nav-login" class="btn primary small">Log in</a>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo-drop.webp" width="70" height="72" alt=""><span><strong>BantayBaha</strong><small>Pangasinan</small></span></a>
+    <nav class="side-links" aria-label="Main">
+      <a href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Advisory board</a>
+      <a href="/#advisories"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Advisories</a>
+      <a href="/architecture"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Architecture</a>
+      <a href="/compare" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg>Compare</a>
     </nav>
-  </header>
-  <main class="container stack">
-    <section>
-      <h1>AI slop vs. engineered system</h1>
-      <p class="muted">Left: the first output from a single short AI prompt, accepted without review (kept in <code>ai-slop/</code>, never deployed). Right: the version we designed, reviewed and tested. Same screen size.</p>
+    <div class="side-account">
+      <a href="/dashboard" id="nav-dashboard" class="btn on-navy block" hidden>My dashboard</a>
+      <a href="/login" id="nav-login" class="btn primary block">Log in</a>
+    </div>
+    <div class="side-art" aria-hidden="true"></div>
+  </aside>
+  <div class="content">
+    <section class="hero compact">
+      <div class="hero-inner"><div>
+        <h1>AI slop vs. <span class="accent">engineered</span> system</h1>
+        <p>Left: the first output from a single short AI prompt, accepted without review (kept in <code>ai-slop/</code>, never deployed). Right: the version we designed, reviewed and tested. Same screen size.</p>
+      </div></div>
     </section>
-
+  <main class="container stack">
     <section class="card">
       <h2>Main screen, desktop (1366 × 900)</h2>
       <div class="shots">
         <figure><img src="/img/compare/slop-desktop.png" alt="AI slop dashboard: purple gradient hero, fake numbers, generic title FloodGuard AI" loading="lazy"><figcaption><span class="bad">Before</span> · ai-slop/index.html</figcaption></figure>
-        <figure><img src="/img/compare/engineered-desktop.png" alt="Engineered BantayBaha board: level totals, map of barangays, barangay list" loading="lazy"><figcaption><span class="good">After</span> · public/index.html</figcaption></figure>
+        <figure><img src="/img/compare/engineered-desktop.png" alt="Engineered BantayBaha board: navy sidebar, level totals with icons, map with legend, barangay list" loading="lazy"><figcaption><span class="good">After</span> · public/index.html</figcaption></figure>
       </div>
     </section>
 
@@ -54,7 +61,7 @@
       <h2>Main screen, phone (390 × 844)</h2>
       <div class="phones">
         <figure><img src="/img/compare/slop-phone.png" alt="AI slop on a phone: title cut off and content wider than the screen" loading="lazy"><figcaption><span class="bad">Before</span>: text cut off, fixed 1400 px width</figcaption></figure>
-        <figure><img src="/img/compare/engineered-phone.png" alt="Engineered page on a phone: single column, readable" loading="lazy"><figcaption><span class="good">After</span>: single column, no sideways scroll</figcaption></figure>
+        <figure><img src="/img/compare/engineered-phone.png" alt="Engineered page on a phone: sidebar becomes a top bar, two-column level tiles, no sideways scroll" loading="lazy"><figcaption><span class="good">After</span>: single column, no sideways scroll</figcaption></figure>
       </div>
     </section>
 
@@ -105,7 +112,7 @@ export function computeAdvisoryLevel(input, t) {
       <h3 style="margin-top:1rem">Proof with tests (same test file, <code>test/advisoryRules.test.js</code>)</h3>
       <div class="grid grid-2">
         <div class="stat"><div class="k">AI slop version (<code>npm run test:slop</code>)</div><div class="v bad">4 / 23 pass</div></div>
-        <div class="stat"><div class="k">Engineered version (<code>npm test</code>, whole suite)</div><div class="v good">95 / 95 pass</div></div>
+        <div class="stat"><div class="k">Engineered version (<code>npm test</code>, whole suite)</div><div class="v good">97 / 97 pass</div></div>
       </div>
     </section>
 
@@ -120,17 +127,19 @@ export function computeAdvisoryLevel(input, t) {
             <tr><td data-label="Area">Validation</td><td data-label="AI slop">None on client or server</td><td data-label="Engineered">Server validates every POST/PUT; client gives instant field messages</td></tr>
             <tr><td data-label="Area">Error handling</td><td data-label="AI slop">Crashes if Open-Meteo is down</td><td data-label="Engineered">5 s timeout, friendly 503, stale cache fallback, one JSON error format</td></tr>
             <tr><td data-label="Area">Security</td><td data-label="AI slop">Hard-coded "API key", no auth, no roles</td><td data-label="Engineered">scrypt passwords, signed tokens, role checks, helmet CSP, secrets in .env</td></tr>
-            <tr><td data-label="Area">Accessibility</td><td data-label="AI slop">White text on bright gradient, emoji headings, no labels</td><td data-label="Engineered">Labels on every field, focus rings, live regions, color + text for levels, dark mode</td></tr>
+            <tr><td data-label="Area">Accessibility</td><td data-label="AI slop">White text on bright gradient, emoji headings, no labels</td><td data-label="Engineered">Labels on every field, focus rings, live regions, color + text for levels, high-contrast text on light cards</td></tr>
             <tr><td data-label="Area">Responsiveness</td><td data-label="AI slop">Fixed 1400 px width, breaks on phones</td><td data-label="Engineered">Fluid grid, tables become cards on phones</td></tr>
             <tr><td data-label="Area">Performance</td><td data-label="AI slop">Tailwind play CDN compiles CSS in the browser; calls the API on every request</td><td data-label="Engineered">Plain CSS file; Open-Meteo responses cached in SQLite for 30 min</td></tr>
             <tr><td data-label="Area">Data</td><td data-label="AI slop">Fake numbers ("120mm", "HIGH") and "Barangay 1"</td><td data-label="Engineered">Live Open-Meteo forecast + river discharge for 24 real barangays</td></tr>
-            <tr><td data-label="Area">Tests</td><td data-label="AI slop">None (fails 19 of our 23 rule tests)</td><td data-label="Engineered">95 tests: rules, utils, auth, mocked API, endpoints</td></tr>
+            <tr><td data-label="Area">Tests</td><td data-label="AI slop">None (fails 19 of our 23 rule tests)</td><td data-label="Engineered">97 tests: rules, utils, auth, mocked API, endpoints</td></tr>
             <tr><td data-label="Area">Documentation</td><td data-label="AI slop">None</td><td data-label="Engineered">README (16 sections), architecture page, endpoint table</td></tr>
           </tbody>
         </table>
       </div>
     </section>
   </main>
+  </div>
+</div>
   <script type="module" src="/js/page.js"></script>
 </body>
 </html>

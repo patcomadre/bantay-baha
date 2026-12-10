@@ -1,18 +1,33 @@
 // Log in and resident sign-up.
 import { api, session } from './api.js';
-import { $, $$, esc, showFormError, withBusy, formData } from './ui.js';
+import { $, esc, showFormError, withBusy, formData } from './ui.js';
 import { initNav } from './nav.js';
 
 initNav();
 if (new URLSearchParams(location.search).has('expired')) $('#expired').hidden = false;
 
-function selectTab(name) {
-  $$('.tabs-inline [role=tab]').forEach((tab) => tab.setAttribute('aria-selected', String(tab.id === `tab-${name}`)));
-  $('#login-form').hidden = name !== 'login';
-  $('#register-form').hidden = name !== 'register';
+// One card, two views: log in and create a resident account.
+function showView(name) {
+  $('#login-view').hidden = name !== 'login';
+  $('#register-view').hidden = name !== 'register';
+  $(name === 'login' ? '#login-email' : '#reg-name').focus();
 }
-$('#tab-login').addEventListener('click', () => selectTab('login'));
-$('#tab-register').addEventListener('click', () => selectTab('register'));
+$('#show-register').addEventListener('click', () => showView('register'));
+$('#show-login').addEventListener('click', () => showView('login'));
+
+$('#toggle-password').addEventListener('click', (e) => {
+  const input = $('#login-password');
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  e.currentTarget.setAttribute('aria-pressed', String(show));
+  e.currentTarget.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+});
+
+$('#forgot').addEventListener('click', (e) => {
+  const help = $('#forgot-help');
+  help.hidden = !help.hidden;
+  e.currentTarget.setAttribute('aria-expanded', String(!help.hidden));
+});
 
 // Client-side checks give instant feedback; the server validates again (never trust the browser).
 function validateRegister(data) {
@@ -32,8 +47,9 @@ function markInvalid(form, name, message) {
   if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
 }
 
-function finish({ token, user }) {
-  session.save(token, user);
+function finish({ token, user }, remember = false) {
+  session.save(token, user, remember);
+  try { sessionStorage.removeItem('bantaybaha.tab'); } catch { /* ignore */ } // open on the overview
   location.href = '/dashboard';
 }
 
@@ -41,11 +57,11 @@ $('#login-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const data = formData(form);
-  if (!data.email || !data.password) return markInvalid(form, data.email ? 'password' : 'email', 'Enter your email and password');
+  if (!data.email || !data.password) return markInvalid(form, data.email ? 'password' : 'email', 'Enter your email or username and password');
   showFormError(form, '');
   await withBusy(form.querySelector('button[type=submit]'), async () => {
     try {
-      finish(await api('/auth/login', { method: 'POST', body: data }));
+      finish(await api('/auth/login', { method: 'POST', body: { email: data.email, password: data.password } }), $('#remember').checked);
     } catch (err) {
       showFormError(form, err.message);
     }

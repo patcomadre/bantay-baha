@@ -6,22 +6,33 @@
   <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/styles.css">
   <title>BantayBaha · Page not found</title>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt=""> BantayBaha <small>Pangasinan</small></a>
-    <nav aria-label="Main">
-      <a href="/#advisories">Advisories</a>
-      <a href="/architecture">Architecture</a>
-      <a href="/compare">Compare</a>
-      <a href="/dashboard" id="nav-dashboard" hidden>Dashboard</a>
-      <a href="/login" id="nav-login" class="btn primary small">Log in</a>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo-drop.webp" width="70" height="72" alt=""><span><strong>BantayBaha</strong><small>Pangasinan</small></span></a>
+    <nav class="side-links" aria-label="Main">
+      <a href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Advisory board</a>
+      <a href="/#advisories"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Advisories</a>
+      <a href="/architecture"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Architecture</a>
+      <a href="/compare"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg>Compare</a>
     </nav>
-  </header>
-  <main class="container"><div class="card"><h1>Page not found</h1><p>The page you opened does not exist. <a href="/">Go to the advisory board</a>.</p></div></main>
+    <div class="side-account">
+      <a href="/dashboard" id="nav-dashboard" class="btn on-navy block" hidden>My dashboard</a>
+      <a href="/login" id="nav-login" class="btn primary block">Log in</a>
+    </div>
+    <div class="side-art" aria-hidden="true"></div>
+  </aside>
+  <div class="content">
+    <section class="hero compact">
+      <div class="hero-inner"><div><h1>Page not found</h1><p>The page you opened does not exist.</p></div></div>
+    </section>
+    <main class="container"><div class="card"><p style="margin:0">Go back to the <a href="/">advisory board</a> to see the latest flood advisories.</p></div></main>
+  </div>
+</div>
   <script type="module" src="/js/page.js"></script>
 </body>
 </html>
