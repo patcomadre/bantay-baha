@@ -15,7 +15,7 @@ Bawat isa ang nagpe-present ng part na siya ang gumawa (kasama ito sa individual
 | 2 | Architecture page | **Maricar** | `/architecture`: status legend, 6 layers at connectors, deployment pipeline, runtime flows A at B, "not built yet" |
 | 3 | Live demo, bahagi 1: users at validation | **Maricar** | Demo script A at B sa ibaba |
 | 2 | Live demo, bahagi 2: external API at advisory | **Rizalyn** | Demo script C sa ibaba |
-| 1.5 | `npm test` + `npm start` / `npm run dev` | **Rizalyn** at **John** | Rizalyn: `npm test` (97 pass), isang mocked test. John: `npm start`, buksan ang localhost:3000 |
+| 1.5 | `npm test` + `npm start` / `npm run dev` | **Rizalyn** at **John** | Rizalyn: `npm test` (98 pass), isang mocked test. John: `npm start`, buksan ang localhost:3000 |
 | 1.5 | AI slop vs engineered | **Rizalyn** | `/compare` at `npm run test:slop` (4 pass, 19 fail) |
 | 1.5 | RESTful API, GitHub at README | **John** | README section 7 (endpoint table), isang endpoint sa browser (`/api/barangays`), Insights → Contributors, PR #1 #2 #3 |
 

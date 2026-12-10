@@ -276,7 +276,7 @@ All people, emails and phone numbers are made up. Every password is stored as a 
 npm test
 ```
 
-**97 tests, 0 failing** (output saved in [`docs/test-results.txt`](docs/test-results.txt)). No test needs the internet: Open-Meteo is replaced with `mock.method(globalThis, 'fetch', ...)`.
+**98 tests, 0 failing** (output saved in [`docs/test-results.txt`](docs/test-results.txt)). No test needs the internet: Open-Meteo is replaced with `mock.method(globalThis, 'fetch', ...)`.
 
 | File | Covers |
 |---|---|
@@ -288,9 +288,9 @@ npm test
 
 To save the output again: `node --test --test-reporter=spec > docs/test-results.txt`
 
-`npm test` on Node 22.19 (Windows): 97 tests, 22 suites, all passing.
+`npm test` on Node 22.19 (Windows): 98 tests, 22 suites, all passing.
 
-![npm test output: 97 pass, 0 fail](docs/screenshots/npm-test.png)
+![npm test output: 98 pass, 0 fail](docs/screenshots/npm-test.png)
 
 ## 13. Deployment
 
@@ -335,7 +335,7 @@ The unreviewed AI output is kept in [`ai-slop/`](ai-slop/) (never deployed). The
 | Accessibility | White text on bright gradient, emoji headings, no labels | Labels on every field, focus rings, live regions, level shown as color **and** text, high-contrast text on light cards |
 | Responsiveness | Fixed 1400 px width, cut off on phones | Fluid grid, tables turn into cards on phones |
 | Performance | Tailwind play CDN compiles CSS in the browser; API called on every request | Static CSS; Open-Meteo cached 30 min in SQLite |
-| Tests | None; fails 19 of our 23 rule tests | 97 tests incl. mocked external API and endpoints |
+| Tests | None; fails 19 of our 23 rule tests | 98 tests incl. mocked external API and endpoints |
 | Documentation | None | This README, architecture page, endpoint table, `docs/api.http` |
 
 ## 15. AI usage disclosure

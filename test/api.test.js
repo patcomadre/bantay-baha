@@ -47,6 +47,12 @@ describe('health and unknown routes', () => {
     assert.equal(res.status, 200);
     assert.equal(res.body.status, 'ok');
   });
+  test('sends the origin as Referer so OpenStreetMap serves the map tiles', async () => {
+    const res = await request('GET', '/api/health');
+    assert.equal(res.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+    assert.match(res.headers.get('content-security-policy'), /img-src[^;]*https:\/\/tile\.openstreetmap\.org/);
+  });
+
   test('unknown API route returns 404 JSON', async () => {
     const res = await request('GET', '/api/nothing-here');
     assert.equal(res.status, 404);

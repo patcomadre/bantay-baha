@@ -112,7 +112,7 @@ export function computeAdvisoryLevel(input, t) {
       <h3 style="margin-top:1rem">Proof with tests (same test file, <code>test/advisoryRules.test.js</code>)</h3>
       <div class="grid grid-2">
         <div class="stat"><div class="k">AI slop version (<code>npm run test:slop</code>)</div><div class="v bad">4 / 23 pass</div></div>
-        <div class="stat"><div class="k">Engineered version (<code>npm test</code>, whole suite)</div><div class="v good">97 / 97 pass</div></div>
+        <div class="stat"><div class="k">Engineered version (<code>npm test</code>, whole suite)</div><div class="v good">98 / 98 pass</div></div>
       </div>
     </section>
 
@@ -131,7 +131,7 @@ export function computeAdvisoryLevel(input, t) {
             <tr><td data-label="Area">Responsiveness</td><td data-label="AI slop">Fixed 1400 px width, breaks on phones</td><td data-label="Engineered">Fluid grid, tables become cards on phones</td></tr>
             <tr><td data-label="Area">Performance</td><td data-label="AI slop">Tailwind play CDN compiles CSS in the browser; calls the API on every request</td><td data-label="Engineered">Plain CSS file; Open-Meteo responses cached in SQLite for 30 min</td></tr>
             <tr><td data-label="Area">Data</td><td data-label="AI slop">Fake numbers ("120mm", "HIGH") and "Barangay 1"</td><td data-label="Engineered">Live Open-Meteo forecast + river discharge for 24 real barangays</td></tr>
-            <tr><td data-label="Area">Tests</td><td data-label="AI slop">None (fails 19 of our 23 rule tests)</td><td data-label="Engineered">97 tests: rules, utils, auth, mocked API, endpoints</td></tr>
+            <tr><td data-label="Area">Tests</td><td data-label="AI slop">None (fails 19 of our 23 rule tests)</td><td data-label="Engineered">98 tests: rules, utils, auth, mocked API, endpoints</td></tr>
             <tr><td data-label="Area">Documentation</td><td data-label="AI slop">None</td><td data-label="Engineered">README (16 sections), architecture page, endpoint table</td></tr>
           </tbody>
         </table>
