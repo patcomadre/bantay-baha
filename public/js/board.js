@@ -43,7 +43,7 @@ function renderMap() {
     return;
   }
   const map = L.map('map', { scrollWheelZoom: false }).setView([15.95, 120.35], 10);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
     attribution: '© OpenStreetMap contributors'
   }).addTo(map);

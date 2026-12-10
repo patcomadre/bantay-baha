@@ -29,10 +29,12 @@ export function createApp() {
         scriptSrc: ["'self'", 'https://cdn.jsdelivr.net', 'https://unpkg.com'],
         styleSrc: ["'self'", 'https://unpkg.com', 'https://fonts.googleapis.com', "'unsafe-inline'"],
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-        imgSrc: ["'self'", 'data:', 'https://*.tile.openstreetmap.org', 'https://unpkg.com'],
+        imgSrc: ["'self'", 'data:', 'https://tile.openstreetmap.org', 'https://unpkg.com'],
         connectSrc: ["'self'"]
       }
-    }
+    },
+    // OpenStreetMap blocks map tiles that arrive without a Referer, so send our origin (never the full URL).
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' }
   }));
   // 2. Third-party CORS middleware: only our own origin by default.
   app.use('/api', cors({ origin: false }));
