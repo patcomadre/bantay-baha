@@ -1,6 +1,6 @@
 // POST /api/auth/register, POST /api/auth/login, GET /api/auth/me
 import { hashPassword, verifyPassword, createToken } from '../services/authService.js';
-import { findUserByEmail, createUser, findUserById } from '../models/userModel.js';
+import { findUserByEmail, findUsersByUsername, createUser, findUserById } from '../models/userModel.js';
 import { findBarangay } from '../models/barangayModel.js';
 import { requireString, requireEmail, requirePassword, optionalPhone, requireId } from '../utils/validators.js';
 import { HttpError, conflict, badRequest } from '../utils/httpError.js';
@@ -23,13 +23,21 @@ export async function register(req, res) {
   res.status(201).json({ token: createToken(user), user });
 }
 
+// Log in with the email, or with the username (the part before "@"). A username shared by
+// two accounts is refused, so it can never pick the wrong person.
+async function findLoginRecord(identifier) {
+  if (identifier.includes('@')) return findUserByEmail(requireEmail(identifier));
+  const matches = await findUsersByUsername(identifier.toLowerCase());
+  return matches.length === 1 ? matches[0] : null;
+}
+
 export async function login(req, res) {
-  const email = requireEmail(req.body.email);
+  const identifier = requireString(req.body.email, 'Email or username', { max: 120 });
   const password = requireString(req.body.password, 'Password', { max: 200 });
-  const record = await findUserByEmail(email);
-  // Same message for "no such email" and "wrong password" so attackers cannot probe emails.
+  const record = await findLoginRecord(identifier);
+  // Same message for "no such account" and "wrong password" so attackers cannot probe accounts.
   if (!record || !(await verifyPassword(password, record.password_hash))) {
-    throw new HttpError(401, 'Email or password is incorrect');
+    throw new HttpError(401, 'Email/username or password is incorrect');
   }
   const user = await findUserById(record.id);
   res.json({ token: createToken(user), user });
