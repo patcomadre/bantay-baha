@@ -1,7 +1,8 @@
 // Advisory history panel: chart, filters, table, manual issue/edit/delete, CSV export, auto-evaluation.
 import { api } from '../api.js';
 import { $, esc, fmt, formatDate, levelChip, loadingState, errorState, emptyState, toast, withBusy, LEVELS, LEVEL_COLORS, barangayLabel } from '../ui.js';
-import { openFormDialog, confirmDialog } from '../dialog.js';
+import { openFormDialog, openInfoDialog, confirmDialog } from '../dialog.js';
+import { icon, LEVEL_ICONS } from '../icons.js';
 
 let chart = null;
 let ctx;
@@ -71,14 +72,34 @@ async function loadTable() {
 const refresh = () => Promise.all([loadTable(), loadChart()]);
 
 function view(a) {
-  openFormDialog({
-    title: `${a.reference_code}`,
-    body: `<p>${levelChip(a.level)} <strong>${esc(a.barangay_name)}, ${esc(a.municipality)}</strong></p>
-      <p class="muted">${formatDate(a.created_at)} · ${a.source === 'auto' ? 'Automatic (Open-Meteo rules)' : `Manual, by ${esc(a.issued_by_name ?? 'staff')}`}</p>
-      <p>${esc(a.message)}</p>`,
-    submitLabel: 'Close',
-    onSubmit: async () => {}
-  });
+  const level = LEVELS.includes(a.level) ? a.level : 'NORMAL';
+  const source = a.source === 'auto' ? 'Automatic · Open-Meteo rules' : `Manual · by ${esc(a.issued_by_name ?? 'staff')}`;
+  const stat = (label, value, unit) => `<div class="adv-stat"><span>${label}</span><strong class="mono">${value}${value === '—' ? '' : ` <small>${unit}</small>`}</strong></div>`;
+  openInfoDialog(`
+    <div class="adv-view lv-${level.toLowerCase()}">
+      <header class="adv-head">
+        <span class="adv-icon">${icon(LEVEL_ICONS[level])}</span>
+        <div class="adv-title">
+          <h2>${level[0] + level.slice(1).toLowerCase()} advisory</h2>
+          <p>${icon('pin')} ${esc(a.barangay_name)}, ${esc(a.municipality)}</p>
+        </div>
+        <button class="adv-x" type="button" data-close aria-label="Close">×</button>
+      </header>
+      <dl class="adv-meta">
+        <div><dt>Issued</dt><dd>${formatDate(a.created_at)}</dd></div>
+        <div><dt>Source</dt><dd>${source}</dd></div>
+      </dl>
+      <div class="adv-stats">
+        ${stat('Rain, 24 h', fmt(a.rain_24h_mm), 'mm')}
+        ${stat('Heaviest hour', fmt(a.max_hourly_mm), 'mm')}
+        ${stat('River discharge', fmt(a.river_discharge), 'm³/s')}
+      </div>
+      <p class="adv-msg">${esc(a.message)}</p>
+      <footer class="adv-foot">
+        <span class="adv-ref">Reference <code>${esc(a.reference_code)}</code></span>
+        <button class="btn primary" type="button" data-close>Close</button>
+      </footer>
+    </div>`);
 }
 
 const levelOptions = (selected) => LEVELS.map((l) => `<option ${l === selected ? 'selected' : ''}>${l}</option>`).join('');

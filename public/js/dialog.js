@@ -29,6 +29,17 @@ export function openFormDialog({ title, body, submitLabel = 'Save', danger = fal
   form.querySelector('input, select, textarea, button[type=submit]')?.focus();
 }
 
+// Read-only details dialog: the caller supplies the whole (already escaped) content, one Close button.
+export function openInfoDialog(html) {
+  const dialog = $('#dialog');
+  const form = $('#dialog-form');
+  form.onsubmit = null;
+  form.innerHTML = html;
+  form.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+  dialog.showModal();
+  form.querySelector('[data-close]')?.focus();
+}
+
 export function confirmDialog(title, message, onConfirm) {
   openFormDialog({ title, body: `<p>${esc(message)}</p>`, submitLabel: 'Delete', danger: true, onSubmit: onConfirm });
 }
